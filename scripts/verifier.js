@@ -52,6 +52,7 @@ function verifier(racine, opts) {
     if (el.statut === 'VALIDÉ') {
       nbValides++;
       if (!el.valide_par) E.push(`${ou} VALIDÉ sans « valide_par »`);
+      else if (el.valide_par !== index.validateur) E.push(`${ou} valide_par « ${el.valide_par} » ≠ validateur déclaré « ${index.validateur} »`);
       if (!el.date_validation) E.push(`${ou} VALIDÉ sans « date_validation »`);
       if (el.demo) E.push(`${ou} un élément de démonstration ne peut pas être VALIDÉ`);
     } else if (el.statut === 'DÉMO') {

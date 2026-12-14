@@ -4,7 +4,7 @@ Format : version · date · changements · validateur. Une version par module va
 
 ## v0.0.1 — 2026-12-14 — Squelette technique (Module 0)
 
-**Validateur :** Amine Zerhouni (validation du cadrage et de l'architecture, Module 0, 14/12/2026)
+**Validateur :** Pr Zerhouni Amine (validation du cadrage et de l'architecture, Module 0, 14/12/2026)
 
 - Cadrage validé : réanimateurs seniors, ton pédagogique ; contenu international ; adulte seul (v1) ;
   désaccords entre sociétés présentés côte à côte ; niveau de preuve natif + badge GRADE ;

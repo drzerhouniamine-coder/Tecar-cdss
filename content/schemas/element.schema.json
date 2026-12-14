@@ -21,7 +21,7 @@
     "grade": { "enum": ["eleve", "modere", "faible", "tres_faible", "non_grade"] },
     "desaccord": { "$ref": "#/$defs/desaccord" },
     "statut": { "enum": ["brouillon", "VALIDÉ", "DÉMO"] },
-    "valide_par": { "type": ["string", "null"] },
+    "valide_par": { "type": ["string", "null"], "description": "Doit être identique à content/index.json > validateur (forme : « Pr Zerhouni Amine »)" },
     "date_validation": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "date_revision": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "min": { "type": ["number", "null"], "description": "Plage d'interprétation : borne basse incluse" },

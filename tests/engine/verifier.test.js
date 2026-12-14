@@ -81,3 +81,11 @@ test('échec sur champ inconnu (faute de frappe)', () => {
   const d = copie(({ lire, ecrire }) => { const m = lire(N); m.elements[0].texte_Fr = 'x'; ecrire(N, m); });
   assert.ok(verifier(d).erreurs.some(e => /texte_Fr/.test(e)));
 });
+
+test('échec si valide_par diffère du validateur déclaré', () => {
+  const d = copie(({ lire, ecrire }) => {
+    const m = lire(N); Object.assign(m.elements[0], { statut: 'VALIDÉ', valide_par: 'A. Zerhouni', date_validation: '2026-12-14' });
+    delete m.elements[0].demo; ecrire(N, m);
+  });
+  assert.ok(verifier(d).erreurs.some(e => /validateur déclaré/.test(e)));
+});

@@ -15,7 +15,7 @@ Seules les préférences d'interface (langue, thème, lecture de l'avertissement
 localement.
 
 **Validation :** seul le contenu portant le statut « VALIDÉ », avec le nom du validateur et la
-date de validation, est affiché. Validateur scientifique : Amine Zerhouni.
+date de validation, est affiché. Validateur scientifique : Pr Zerhouni Amine.
 
 *English:* TECAR is a decision-support and teaching tool. It never replaces clinical judgement.
 No patient data are transmitted or stored.

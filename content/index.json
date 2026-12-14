@@ -1,7 +1,7 @@
 {
   "app_version": "0.0.1",
   "date": "2026-12-14",
-  "validateur": "Amine Zerhouni",
+  "validateur": "Pr Zerhouni Amine",
   "modules": [
     { "id": "demo", "numero": "0", "demo": true, "statut": "actif", "dossier": "demo",
       "titre_fr": "Exemple — contenu non clinique", "titre_en": "Example — non-clinical content" },
