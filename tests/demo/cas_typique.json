@@ -1,0 +1,8 @@
+{
+  "id": "demo-typique",
+  "categorie": "typique",
+  "module": "demo",
+  "description_fr": "Cas fictif : Alpha présent, Bêta au-dessus du seuil fictif → résultat A (avec désaccord).",
+  "reponses": ["oui", "oui"],
+  "attendu": { "noeud": "r-alpha-beta", "element_id": "demo-reco-desaccord", "affichable": true }
+}

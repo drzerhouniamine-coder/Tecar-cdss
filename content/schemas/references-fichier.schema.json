@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "references-fichier.schema.json",
+  "title": "Fichier de références",
+  "type": "object",
+  "required": ["references"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string" },
+    "version": { "type": "string" },
+    "demo": { "type": "boolean" },
+    "references": { "type": "array", "items": { "$ref": "reference.schema.json" } }
+  }
+}

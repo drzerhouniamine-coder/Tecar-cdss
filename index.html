@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TECAR — Thérapies extracorporelles</title>
+  <meta name="description" content="Aide à la décision et enseignement : thérapies extracorporelles en réanimation et anesthésie.">
+  <meta name="theme-color" content="#0b1a2b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="entete">
+    <button id="btn-accueil" class="logo" type="button">TECAR</button>
+    <button id="btn-retour" class="btn-entete" type="button">‹</button>
+    <span class="espace"></span>
+    <button id="btn-langue" class="btn-entete" type="button">EN</button>
+    <button id="btn-theme" class="btn-entete" type="button" aria-label="Thème">☾</button>
+    <button id="btn-apropos" class="btn-entete" type="button" aria-label="À propos">ⓘ</button>
+  </header>
+  <div id="ecran" class="ecran" aria-live="polite"></div>
+  <footer class="pied"><span id="pied-texte"></span></footer>
+  <!--SCRIPTS-->
+  <script src="engine/i18n.js"></script>
+  <script src="engine/calcul.js"></script>
+  <script src="engine/arbre.js"></script>
+  <script src="engine/rendu.js"></script>
+  <script src="app.js"></script>
+  <!--/SCRIPTS-->
+</body>
+</html>

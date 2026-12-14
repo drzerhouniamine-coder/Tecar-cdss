@@ -1,0 +1,86 @@
+{
+  "schema": "../schemas/module.schema.json",
+  "module": "demo",
+  "version": "0.0.1",
+  "demo": true,
+  "titre_fr": "Exemple — contenu non clinique",
+  "titre_en": "Example — non-clinical content",
+  "description_fr": "Module de démonstration de l'interface. Les paramètres « Alpha » et « Bêta », les sociétés et les références sont entièrement fictifs et ne doivent jamais être utilisés pour une décision clinique.",
+  "description_en": "Interface demonstration module. Parameters “Alpha” and “Beta”, societies and references are entirely fictitious and must never be used for a clinical decision.",
+  "libelle_demarrer_fr": "▶ Démarrer l'arbre de démonstration",
+  "libelle_demarrer_en": "▶ Start the demonstration tree",
+  "racine": "q-alpha",
+  "noeuds": [
+    {
+      "id": "q-alpha", "type": "question",
+      "titre_fr": "Étape 1", "titre_en": "Step 1",
+      "question_fr": "Le paramètre fictif « Alpha » est-il présent ?",
+      "question_en": "Is the fictitious parameter “Alpha” present?",
+      "aide_fr": "Question fictive, sans signification clinique.",
+      "aide_en": "Fictitious question, no clinical meaning.",
+      "options": [
+        { "id": "oui", "libelle_fr": "Oui", "libelle_en": "Yes", "suivant": "q-beta" },
+        { "id": "non", "libelle_fr": "Non", "libelle_en": "No", "suivant": "r-sans-alpha" }
+      ]
+    },
+    {
+      "id": "q-beta", "type": "question",
+      "titre_fr": "Étape 2", "titre_en": "Step 2",
+      "question_fr": "Le paramètre fictif « Bêta » dépasse-t-il le seuil fictif ?",
+      "question_en": "Does the fictitious parameter “Beta” exceed the fictitious threshold?",
+      "options": [
+        { "id": "oui", "libelle_fr": "Oui", "libelle_en": "Yes", "suivant": "r-alpha-beta" },
+        { "id": "non", "libelle_fr": "Non", "libelle_en": "No", "suivant": "r-alpha-seul" }
+      ]
+    },
+    { "id": "r-alpha-beta", "type": "resultat", "titre_fr": "Résultat A", "titre_en": "Result A", "element_id": "demo-reco-desaccord" },
+    { "id": "r-alpha-seul", "type": "resultat", "titre_fr": "Résultat B", "titre_en": "Result B", "element_id": "demo-avis-experts" },
+    { "id": "r-sans-alpha", "type": "resultat", "titre_fr": "Résultat C", "titre_en": "Result C", "element_id": "demo-pratique" }
+  ],
+  "elements": [
+    {
+      "id": "demo-reco-desaccord",
+      "demo": true,
+      "type": "recommandation_formelle",
+      "texte_fr": "Conduite fictive A : appliquer la procédure de démonstration n° 1.",
+      "texte_en": "Fictitious action A: apply demonstration procedure no. 1.",
+      "justification_fr": "Texte fictif illustrant l'emplacement de la justification (2 à 3 lignes) : rationnel physiopathologique, principaux essais, limites.",
+      "justification_en": "Fictitious text showing where the rationale (2–3 lines) appears: pathophysiology, key trials, limitations.",
+      "sources": [ { "ref_id": "DEMO-A-2026", "section": "Section fictive 1, tableau fictif 2", "niveau_natif": "Classe IIa, B (fictif)" } ],
+      "grade": "modere",
+      "desaccord": {
+        "resume_fr": "Exemple d'affichage côte à côte de deux positions divergentes.",
+        "resume_en": "Example of two diverging positions shown side by side.",
+        "positions": [
+          { "ref_id": "DEMO-A-2026", "position_fr": "Préconise la procédure fictive n° 1.", "position_en": "Favours fictitious procedure no. 1.", "niveau_natif": "IIa, B (fictif)" },
+          { "ref_id": "DEMO-B-2026", "position_fr": "Préconise la procédure fictive n° 2.", "position_en": "Favours fictitious procedure no. 2.", "niveau_natif": "Avis d'experts (fictif)" }
+        ]
+      },
+      "statut": "DÉMO",
+      "valide_par": null, "date_validation": null, "date_revision": "2026-12-14"
+    },
+    {
+      "id": "demo-avis-experts",
+      "demo": true,
+      "type": "avis_experts",
+      "texte_fr": "Conduite fictive B : surveillance de démonstration.",
+      "texte_en": "Fictitious action B: demonstration monitoring.",
+      "justification_fr": "Exemple d'avis d'experts fictif, sans gradation formelle.",
+      "sources": [ { "ref_id": "DEMO-B-2026", "section": "Section fictive 4", "niveau_natif": "Consensus d'experts (fictif)" } ],
+      "grade": "tres_faible",
+      "statut": "DÉMO",
+      "valide_par": null, "date_validation": null, "date_revision": "2026-12-14"
+    },
+    {
+      "id": "demo-pratique",
+      "demo": true,
+      "type": "pratique_courante",
+      "texte_fr": "Conduite fictive C : aucune action de démonstration requise.",
+      "texte_en": "Fictitious action C: no demonstration action required.",
+      "sources": [ { "ref_id": "DEMO-A-2026", "section": "Section fictive 7", "niveau_natif": "Non gradé (fictif)" } ],
+      "grade": "non_grade",
+      "statut": "DÉMO",
+      "valide_par": null, "date_validation": null, "date_revision": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cas-test.schema.json",
+  "title": "Cas clinique simulé (étape D)",
+  "type": "object",
+  "required": ["id", "categorie", "module", "description_fr", "attendu"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "categorie": { "enum": ["typique", "limite", "piege"] },
+    "module": { "type": "string" },
+    "description_fr": { "type": "string", "minLength": 1 },
+    "reponses": { "type": "array", "items": { "type": "string" }, "description": "Suite d'id d'options depuis la racine" },
+    "calculateur": { "type": "string" },
+    "valeurs": { "type": "object" },
+    "attendu": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "noeud": { "type": "string" },
+        "element_id": { "type": "string" },
+        "affichable": { "type": "boolean" },
+        "valeur": { "type": "number" },
+        "plage_id": { "type": ["string", "null"] },
+        "erreurs": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

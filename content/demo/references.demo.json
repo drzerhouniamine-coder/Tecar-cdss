@@ -1,0 +1,36 @@
+{
+  "schema": "../schemas/reference.schema.json",
+  "demo": true,
+  "references": [
+    {
+      "ref_id": "DEMO-A-2026",
+      "societe": "Société fictive de démonstration A",
+      "sigle": "SFD-A",
+      "titre": "Document fictif destiné à illustrer l'affichage d'une source",
+      "annee": 2026,
+      "version": "démo",
+      "revue": "Aucune (référence fictive)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://example.org/",
+      "date_publication": "2026-01-01",
+      "date_verification": "2026-12-14",
+      "vancouver": "Société fictive de démonstration A. Document fictif destiné à illustrer l'affichage d'une source. Référence non clinique; 2026."
+    },
+    {
+      "ref_id": "DEMO-B-2026",
+      "societe": "Société fictive de démonstration B",
+      "sigle": "SFD-B",
+      "titre": "Second document fictif illustrant un désaccord entre sources",
+      "annee": 2026,
+      "version": "démo",
+      "revue": "Aucune (référence fictive)",
+      "doi": null,
+      "pmid": null,
+      "url": "https://example.org/",
+      "date_publication": "2026-01-01",
+      "date_verification": "2026-12-14",
+      "vancouver": "Société fictive de démonstration B. Second document fictif illustrant un désaccord entre sources. Référence non clinique; 2026."
+    }
+  ]
+}

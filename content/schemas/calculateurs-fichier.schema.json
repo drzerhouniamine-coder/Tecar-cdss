@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calculateurs-fichier.schema.json",
+  "title": "Fichier calculateurs.json d'un module",
+  "type": "object",
+  "required": ["module", "version", "calculateurs"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string" },
+    "module": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "demo": { "type": "boolean" },
+    "calculateurs": { "type": "array", "items": { "$ref": "calculateur.schema.json" } }
+  }
+}

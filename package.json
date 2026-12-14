@@ -1,0 +1,17 @@
+{
+  "name": "tecar-cdss",
+  "version": "0.0.1",
+  "private": true,
+  "description": "TECAR — aide à la décision et enseignement : thérapies extracorporelles en réanimation et anesthésie (adulte).",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "verifier": "node scripts/verifier.js",
+    "verifier:production": "node scripts/verifier.js --production",
+    "test": "node --test tests/engine/*.test.js",
+    "cas": "node scripts/cas.js",
+    "icones": "node scripts/make-icons.js",
+    "preview": "node scripts/build-preview.js",
+    "serve": "python3 -m http.server 8080"
+  }
+}

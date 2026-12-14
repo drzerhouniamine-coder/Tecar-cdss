@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "module.schema.json",
+  "title": "Module : arbre décisionnel (noeuds.json)",
+  "type": "object",
+  "required": ["module", "version", "titre_fr", "racine", "noeuds", "elements"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "type": "string" },
+    "module": { "type": "string" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "demo": { "type": "boolean" },
+    "titre_fr": { "type": "string", "minLength": 1 },
+    "titre_en": { "type": "string" },
+    "description_fr": { "type": "string" },
+    "description_en": { "type": "string" },
+    "libelle_demarrer_fr": { "type": "string" },
+    "libelle_demarrer_en": { "type": "string" },
+    "racine": { "type": "string" },
+    "noeuds": { "type": "array", "items": { "$ref": "#/$defs/noeud" } },
+    "elements": { "type": "array", "items": { "$ref": "element.schema.json" } }
+  },
+  "$defs": {
+    "noeud": {
+      "type": "object",
+      "required": ["id", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "type": { "enum": ["question", "resultat"] },
+        "titre_fr": { "type": "string" },
+        "titre_en": { "type": "string" },
+        "question_fr": { "type": "string" },
+        "question_en": { "type": "string" },
+        "aide_fr": { "type": "string" },
+        "aide_en": { "type": "string" },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "libelle_fr", "suivant"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+              "libelle_fr": { "type": "string", "minLength": 1 },
+              "libelle_en": { "type": "string" },
+              "suivant": { "type": "string" }
+            }
+          }
+        },
+        "element_id": { "type": "string" }
+      }
+    }
+  }
+}

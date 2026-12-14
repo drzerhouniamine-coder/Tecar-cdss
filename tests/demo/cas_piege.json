@@ -1,0 +1,9 @@
+{
+  "id": "demo-piege",
+  "categorie": "piege",
+  "module": "demo",
+  "description_fr": "Cas fictif : saisie hors plage de validité (Bêta = 150 u.a., max 100) → calcul refusé.",
+  "calculateur": "indice-fictif",
+  "valeurs": { "alpha": 20, "beta": 150 },
+  "attendu": { "erreurs": ["beta:hors_plage"] }
+}

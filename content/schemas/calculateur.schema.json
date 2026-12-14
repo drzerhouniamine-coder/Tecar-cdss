@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calculateur.schema.json",
+  "title": "Calculateur",
+  "type": "object",
+  "required": ["id", "titre_fr", "formule", "formule_affichee_fr", "entrees", "sortie", "sources", "grade", "type", "statut", "date_revision", "interpretation"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "demo": { "type": "boolean" },
+    "titre_fr": { "type": "string", "minLength": 1 },
+    "titre_en": { "type": "string" },
+    "formule": { "type": "string", "minLength": 1, "description": "Expression évaluée par engine/calcul.js (+ - * / ^, min, max, abs, sqrt, exp, ln, log10, pow, round)" },
+    "formule_affichee_fr": { "type": "string", "minLength": 1 },
+    "formule_affichee_en": { "type": "string" },
+    "entrees": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "libelle_fr", "unite", "min", "max"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z_][a-z0-9_]*$" },
+          "libelle_fr": { "type": "string", "minLength": 1 },
+          "libelle_en": { "type": "string" },
+          "unite": { "type": "string", "minLength": 1 },
+          "min": { "type": "number" },
+          "max": { "type": "number" }
+        }
+      }
+    },
+    "sortie": {
+      "type": "object",
+      "required": ["libelle_fr", "unite", "decimales"],
+      "additionalProperties": false,
+      "properties": {
+        "libelle_fr": { "type": "string" },
+        "libelle_en": { "type": "string" },
+        "unite": { "type": "string", "minLength": 1 },
+        "decimales": { "type": "integer" }
+      }
+    },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "element.schema.json#/$defs/source" } },
+    "grade": { "enum": ["eleve", "modere", "faible", "tres_faible", "non_grade"] },
+    "type": { "enum": ["recommandation_formelle", "avis_experts", "pratique_courante"] },
+    "statut": { "enum": ["brouillon", "VALIDÉ", "DÉMO"] },
+    "valide_par": { "type": ["string", "null"] },
+    "date_validation": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "date_revision": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "interpretation": { "type": "array", "items": { "$ref": "element.schema.json" } }
+  }
+}

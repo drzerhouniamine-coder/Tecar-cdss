@@ -1,0 +1,43 @@
+{
+  "schema": "../schemas/calculateur.schema.json",
+  "module": "demo",
+  "version": "0.0.1",
+  "demo": true,
+  "calculateurs": [
+    {
+      "id": "indice-fictif",
+      "demo": true,
+      "titre_fr": "Calculateur de démonstration : indice fictif",
+      "titre_en": "Demonstration calculator: fictitious index",
+      "formule": "(alpha + beta) / 2",
+      "formule_affichee_fr": "Indice fictif = (Alpha + Bêta) / 2",
+      "formule_affichee_en": "Fictitious index = (Alpha + Beta) / 2",
+      "entrees": [
+        { "id": "alpha", "libelle_fr": "Alpha (fictif)", "libelle_en": "Alpha (fictitious)", "unite": "u.a.", "min": 0, "max": 100 },
+        { "id": "beta", "libelle_fr": "Bêta (fictif)", "libelle_en": "Beta (fictitious)", "unite": "u.a.", "min": 0, "max": 100 }
+      ],
+      "sortie": { "libelle_fr": "Indice fictif", "libelle_en": "Fictitious index", "unite": "u.a.", "decimales": 1 },
+      "sources": [ { "ref_id": "DEMO-A-2026", "section": "Annexe fictive", "niveau_natif": "Non gradé (fictif)" } ],
+      "grade": "non_grade",
+      "type": "pratique_courante",
+      "statut": "DÉMO",
+      "valide_par": null, "date_validation": null, "date_revision": "2026-12-14",
+      "interpretation": [
+        {
+          "id": "indice-bas", "demo": true, "min": null, "max": 50,
+          "type": "pratique_courante",
+          "texte_fr": "Zone fictive « basse » (< 50 u.a.).", "texte_en": "Fictitious “low” zone (< 50 a.u.).",
+          "sources": [ { "ref_id": "DEMO-A-2026", "section": "Annexe fictive", "niveau_natif": "Non gradé (fictif)" } ],
+          "grade": "non_grade", "statut": "DÉMO", "valide_par": null, "date_validation": null, "date_revision": "2026-12-14"
+        },
+        {
+          "id": "indice-haut", "demo": true, "min": 50, "max": null,
+          "type": "pratique_courante",
+          "texte_fr": "Zone fictive « haute » (≥ 50 u.a.).", "texte_en": "Fictitious “high” zone (≥ 50 a.u.).",
+          "sources": [ { "ref_id": "DEMO-A-2026", "section": "Annexe fictive", "niveau_natif": "Non gradé (fictif)" } ],
+          "grade": "non_grade", "statut": "DÉMO", "valide_par": null, "date_validation": null, "date_revision": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "demo-limite",
+  "categorie": "limite",
+  "module": "demo",
+  "description_fr": "Cas fictif : indice exactement à la borne 50 u.a. (borne basse incluse) → zone « haute ».",
+  "calculateur": "indice-fictif",
+  "valeurs": { "alpha": 40, "beta": 60 },
+  "attendu": { "valeur": 50, "plage_id": "indice-haut" }
+}

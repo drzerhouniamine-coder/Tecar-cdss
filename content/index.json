@@ -1,0 +1,23 @@
+{
+  "app_version": "0.0.1",
+  "date": "2026-12-14",
+  "validateur": "Amine Zerhouni",
+  "modules": [
+    { "id": "demo", "numero": "0", "demo": true, "statut": "actif", "dossier": "demo",
+      "titre_fr": "Exemple — contenu non clinique", "titre_en": "Example — non-clinical content" },
+    { "id": "socle", "numero": 1, "statut": "en_preparation", "dossier": "socle",
+      "titre_fr": "Socle commun", "titre_en": "Common core" },
+    { "id": "ecmo-vv", "numero": 2, "statut": "en_preparation", "dossier": "ecmo-vv",
+      "titre_fr": "ECMO veino-veineuse", "titre_en": "Veno-venous ECMO" },
+    { "id": "ecmo-va", "numero": 3, "statut": "en_preparation", "dossier": "ecmo-va",
+      "titre_fr": "ECMO veino-artérielle / ECPR", "titre_en": "Veno-arterial ECMO / ECPR" },
+    { "id": "mcs", "numero": 4, "statut": "en_preparation", "dossier": "mcs",
+      "titre_fr": "Support circulatoire mécanique", "titre_en": "Mechanical circulatory support" },
+    { "id": "eer", "numero": 5, "statut": "en_preparation", "dossier": "eer",
+      "titre_fr": "Épuration extrarénale", "titre_en": "Kidney replacement therapy" },
+    { "id": "ep-adsorption", "numero": 6, "statut": "en_preparation", "dossier": "ep-adsorption",
+      "titre_fr": "Échanges plasmatiques et hémoadsorption", "titre_en": "Plasma exchange and haemoadsorption" },
+    { "id": "ecco2r", "numero": 7, "statut": "en_preparation", "dossier": "ecco2r",
+      "titre_fr": "ECCO2R et autres supports", "titre_en": "ECCO2R and other support" }
+  ]
+}
