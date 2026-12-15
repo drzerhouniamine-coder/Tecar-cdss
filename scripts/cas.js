@@ -33,7 +33,17 @@ function executer(racine, idModule) {
       else obtenu.erreurs = r.erreurs.map(e => (e.id ? e.id + ':' : '') + e.code);
     } else {
       const r = arbre.parcourir(idx, cas.reponses || []);
-      if (r.ok) { obtenu.noeud = r.noeud.id; if (r.element) { obtenu.element_id = r.element.id; obtenu.affichable = r.affichable; } }
+      if (r.ok) {
+        obtenu.noeud = r.noeud.id;
+        if (r.element) {
+          obtenu.element_id = r.element.id; obtenu.affichable = r.affichable;
+          if (cas.attendu.texte_exclut) {
+            // Texte réellement affiché : énoncé + positions du désaccord. Obtenu = chaînes effectivement absentes.
+            const affiche = [r.element.texte_fr, r.element.justification_fr || '', ...((r.element.desaccord || {}).positions || []).map(p => p.position_fr)].join(' ');
+            obtenu.texte_exclut = cas.attendu.texte_exclut.filter(s => !affiche.includes(s));
+          }
+        }
+      }
       else obtenu.erreurs = [r.erreur];
     }
     const ecarts = Object.keys(cas.attendu).filter(k => JSON.stringify(cas.attendu[k]) !== JSON.stringify(obtenu[k]));

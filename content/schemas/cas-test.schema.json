@@ -22,7 +22,8 @@
         "affichable": { "type": "boolean" },
         "valeur": { "type": "number" },
         "plage_id": { "type": ["string", "null"] },
-        "erreurs": { "type": "array", "items": { "type": "string" } }
+        "erreurs": { "type": "array", "items": { "type": "string" } },
+        "texte_exclut": { "type": "array", "items": { "type": "string" }, "description": "Chaînes qui ne doivent PAS figurer dans le texte affiché de l'élément (texte, désaccord)" }
       }
     }
   }

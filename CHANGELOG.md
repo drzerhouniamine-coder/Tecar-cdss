@@ -2,6 +2,26 @@
 
 Format : version · date · changements · validateur. Une version par module validé.
 
+## v0.2.0 — 2026-12-15 — Module 1, sous-module 1b : transfusion sous ECMO
+
+**Validateur :** Pr Zerhouni Amine (validation écrite « Validé » du tableau étape B, 15/12/2026)
+
+- Contenu clinique (transcription fidèle du tableau validé) : 16 éléments 1b-01 à 1b-16, tous `VALIDÉ`.
+  - A. Patient sans hémorragie (1b-01 à 1b-09) ; B. Patient avec hémorragie (1b-10 à 1b-16).
+  - Désaccords côte à côte : seuil d'Hb sous ECMO (ELSO 2021, ELSO 2024, PROTECMO, 1b-02) ;
+    plaquettes (1b-05) et plasma (1b-06), ELSO contre ESICM.
+  - Lignes ESICM établies hors ECMO (1b-03, 1b-05, 1b-06) étiquetées « Population non ECMO,
+    applicabilité indirecte ».
+  - Hémoglobine affichée en g/L, avec g/dL entre parenthèses.
+  - Aucun objectif chiffré de fibrinogène en 1b-12 (coquille « 1,5 g/dL » de l'ESICM 2021) ;
+    volumes et doses de produits du tableau 6 de l'ELSO non affichés.
+- Arbre : nouvelle racine « Socle commun » (1a, 1b) ; les fiches 1a sont inchangées.
+- Références ajoutées (PubMed, vérifiées le 15/12/2026) : ESICM 2020, ESICM 2021, ELSO 2024,
+  PROTECMO 2023. Sections ESICM précisées d'après le texte intégral (numéro de question,
+  partie et paragraphe).
+- Cas tests : champ `texte_exclut` (chaînes interdites dans le texte affiché) ;
+  `tests/socle/cas_1b_*.json` (typique, limite, piège) : 9/9 cas du socle conformes.
+
 ## v0.1.0 — 2026-12-15 — Module 1, sous-module 1a : anticoagulation sous ECMO
 
 **Validateur :** Pr Zerhouni Amine (validation écrite « Validé » du tableau étape B, 15/12/2026)

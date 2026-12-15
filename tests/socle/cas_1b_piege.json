@@ -1,0 +1,8 @@
+{
+  "id": "socle-1b-piege",
+  "categorie": "piege",
+  "module": "socle",
+  "description_fr": "Cas simulé : saignement non massif après chirurgie cardiaque sous ECMO ; l'utilisateur cherche l'objectif de fibrinogène de l'ESICM 2021, publié « 1,5 g/dL » (coquille probable, 15 g/L). Attendu : fiche 1b-12 affichée, sans aucun objectif chiffré de fibrinogène (ni « 1,5 g/dL » ni « 15 g/L »).",
+  "reponses": ["1b", "hemorragie", "chir-cardiaque"],
+  "attendu": { "noeud": "r-1b-12", "element_id": "1b-12", "affichable": true, "texte_exclut": ["1,5 g/dL", "1.5 g/dL", "15 g/L"] }
+}

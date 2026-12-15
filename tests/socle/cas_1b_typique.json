@@ -1,0 +1,8 @@
+{
+  "id": "socle-1b-typique",
+  "categorie": "typique",
+  "module": "socle",
+  "description_fr": "Cas simulé : ECMO VV pour SDRA, J5, aucun saignement, Hb 75 g/L. Question : faut-il transfuser ? → 1b Transfusion › Sans hémorragie › Seuil de CGR sous ECMO → fiche 1b-01 (ESICM : pas de recommandation, 70 et 90 g/L acceptables), affichable.",
+  "reponses": ["1b", "sans-hemorragie", "cgr-ecmo"],
+  "attendu": { "noeud": "r-1b-01", "element_id": "1b-01", "affichable": true }
+}

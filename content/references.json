@@ -1,6 +1,6 @@
 {
   "schema": "schemas/reference.schema.json",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "references": [
     {
       "ref_id": "ELSO-ANTICOAG-2021",
@@ -76,6 +76,66 @@
       "date_publication": "2026-07-07",
       "date_verification": "2026-12-15",
       "vancouver": "van Minnen O, Oude Lansink-Hartgring A, van Amstel RBE, van den Bogaard B, Bunge JJH, Delnoij TSR, et al. Standard-dose unfractionated heparin versus low-dose unfractionated heparin and low-molecular-weight heparin in extracorporeal life support (RATE): an open-label, randomised, non-inferiority trial. Lancet. 2026;408(10552):357-66."
+    },
+    {
+      "ref_id": "ESICM-TRANSF-2020",
+      "societe": "European Society of Intensive Care Medicine",
+      "sigle": "ESICM",
+      "titre": "Transfusion strategies in non-bleeding critically ill adults: a clinical practice guideline from the European Society of Intensive Care Medicine",
+      "annee": 2020,
+      "version": "2020",
+      "revue": "Intensive Care Med",
+      "doi": "10.1007/s00134-019-05884-8",
+      "pmid": "31912207",
+      "url": "https://doi.org/10.1007/s00134-019-05884-8",
+      "date_publication": "2020-01-07",
+      "date_verification": "2026-12-15",
+      "vancouver": "Vlaar AP, Oczkowski S, de Bruin S, Wijnberge M, Antonelli M, Aubron C, et al. Transfusion strategies in non-bleeding critically ill adults: a clinical practice guideline from the European Society of Intensive Care Medicine. Intensive Care Med. 2020;46(4):673-96."
+    },
+    {
+      "ref_id": "ESICM-TRANSF-2021",
+      "societe": "European Society of Intensive Care Medicine",
+      "sigle": "ESICM",
+      "titre": "Transfusion strategies in bleeding critically ill adults: a clinical practice guideline from the European Society of Intensive Care Medicine",
+      "annee": 2021,
+      "version": "2021",
+      "revue": "Intensive Care Med",
+      "doi": "10.1007/s00134-021-06531-x",
+      "pmid": "34677620",
+      "url": "https://doi.org/10.1007/s00134-021-06531-x",
+      "date_publication": "2021-10-22",
+      "date_verification": "2026-12-15",
+      "vancouver": "Vlaar APJ, Dionne JC, de Bruin S, Wijnberge M, Raasveld SJ, van Baarle FEHP, et al. Transfusion strategies in bleeding critically ill adults: a clinical practice guideline from the European Society of Intensive Care Medicine. Intensive Care Med. 2021;47(12):1368-92."
+    },
+    {
+      "ref_id": "ELSO-TRANSF-2024",
+      "societe": "Extracorporeal Life Support Organization",
+      "sigle": "ELSO",
+      "titre": "Blood Transfusion During Extracorporeal Membrane Oxygenation: An ELSO Position Statement",
+      "annee": 2024,
+      "version": "Prise de position 2024",
+      "revue": "ASAIO J",
+      "doi": "10.1097/MAT.0000000000002275",
+      "pmid": "39024410",
+      "url": "https://doi.org/10.1097/MAT.0000000000002275",
+      "date_publication": "2024-07-18",
+      "date_verification": "2026-12-15",
+      "vancouver": "Ramanathan K, Peek G, Martucci G, Al Foudri H, Nair P, Kattan J, et al. Blood Transfusion During Extracorporeal Membrane Oxygenation: An ELSO Position Statement. ASAIO J. 2024;70(9):719-20."
+    },
+    {
+      "ref_id": "PROTECMO-2023",
+      "societe": "International ECMO Network (ECMONet), étude PROTECMO",
+      "sigle": "PROTECMO",
+      "titre": "Transfusion practice in patients receiving VV ECMO (PROTECMO): a prospective, multicentre, observational study",
+      "annee": 2023,
+      "version": "Étude observationnelle (publication originale)",
+      "revue": "Lancet Respir Med",
+      "doi": "10.1016/S2213-2600(22)00353-8",
+      "pmid": "36240836",
+      "url": "https://doi.org/10.1016/S2213-2600(22)00353-8",
+      "date_publication": "2022-10-11",
+      "date_verification": "2026-12-15",
+      "vancouver": "Martucci G, Schmidt M, Agerstrand C, Tabatabai A, Tuzzolino F, Giani M, et al. Transfusion practice in patients receiving VV ECMO (PROTECMO): a prospective, multicentre, observational study. Lancet Respir Med. 2023;11(3):245-55."
     }
   ]
 }

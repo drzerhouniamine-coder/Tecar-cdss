@@ -1,7 +1,7 @@
 {
   "schema": "../schemas/calculateur.schema.json",
   "module": "socle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "calculateurs": [
     {
       "id": "score-4t",

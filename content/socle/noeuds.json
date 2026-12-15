@@ -1,14 +1,33 @@
 {
   "schema": "../schemas/module.schema.json",
   "module": "socle",
-  "version": "0.1.0",
-  "titre_fr": "Socle commun — 1a Anticoagulation",
-  "titre_en": "Common core — 1a Anticoagulation",
-  "description_fr": "Sous-module 1a : anticoagulation sous ECMO (adulte). Sources : ELSO 2021, ISTH 2023, ASH 2018, Lo 2006 ; essai RATE 2026 en donnée récente. Aucune dose d'ITD ni bolus d'HNF n'est affiché. Validé le 15/12/2026 par Pr Zerhouni Amine. Sous-modules 1b à 1e en préparation.",
-  "libelle_demarrer_fr": "▶ Anticoagulation : parcourir les fiches",
-  "libelle_demarrer_en": "▶ Anticoagulation: browse the cards",
-  "racine": "q-1a",
+  "version": "0.2.0",
+  "titre_fr": "Socle commun",
+  "titre_en": "Common core",
+  "description_fr": "Sous-modules validés le 15/12/2026 par Pr Zerhouni Amine : 1a Anticoagulation sous ECMO (ELSO 2021, ISTH 2023, ASH 2018, Lo 2006 ; essai RATE 2026 en donnée récente ; aucune dose d'ITD ni bolus d'HNF) et 1b Transfusion (ESICM 2020 et 2021, ELSO 2021 et 2024 ; volumes et doses de produits non affichés). Adulte. Sous-modules 1c à 1e en préparation.",
+  "libelle_demarrer_fr": "▶ Parcourir le socle commun",
+  "libelle_demarrer_en": "▶ Browse the common core",
+  "racine": "q-socle",
   "noeuds": [
+    {
+      "id": "q-socle",
+      "type": "question",
+      "titre_fr": "Socle commun",
+      "question_fr": "Socle commun : quel sous-module ?",
+      "aide_fr": "Sous-modules validés. Complications (1c), sevrage (1d) et transport (1e) en préparation.",
+      "options": [
+        {
+          "id": "1a",
+          "libelle_fr": "1a Anticoagulation",
+          "suivant": "q-1a"
+        },
+        {
+          "id": "1b",
+          "libelle_fr": "1b Transfusion",
+          "suivant": "q-1b"
+        }
+      ]
+    },
     {
       "id": "q-1a",
       "type": "question",
@@ -332,6 +351,217 @@
       "type": "resultat",
       "titre_fr": "1a-25 · Relais par AVK",
       "element_id": "1a-25"
+    },
+    {
+      "id": "q-1b",
+      "type": "question",
+      "titre_fr": "1b Transfusion",
+      "question_fr": "Transfusion sous ECMO : quelle situation ?",
+      "aide_fr": "Navigation par thème. Chaque fiche correspond à une ligne validée (1b-01 à 1b-16). Volumes et doses de produits non affichés.",
+      "options": [
+        {
+          "id": "sans-hemorragie",
+          "libelle_fr": "Patient sans hémorragie",
+          "suivant": "q-1b-sans"
+        },
+        {
+          "id": "hemorragie",
+          "libelle_fr": "Patient avec hémorragie",
+          "suivant": "q-1b-hemo"
+        }
+      ]
+    },
+    {
+      "id": "q-1b-sans",
+      "type": "question",
+      "titre_fr": "Sans hémorragie",
+      "question_fr": "Patient sans hémorragie : quelle question ?",
+      "options": [
+        {
+          "id": "cgr-ecmo",
+          "libelle_fr": "Seuil de CGR sous ECMO (ESICM)",
+          "suivant": "r-1b-01"
+        },
+        {
+          "id": "hb-positions",
+          "libelle_fr": "Seuil d'Hb sous ECMO : positions",
+          "suivant": "r-1b-02"
+        },
+        {
+          "id": "hors-ecmo",
+          "libelle_fr": "Seuils hors ECMO, pour mémoire",
+          "suivant": "r-1b-03"
+        },
+        {
+          "id": "critere",
+          "libelle_fr": "Seuil chiffré ou critères physiologiques ?",
+          "suivant": "r-1b-04"
+        },
+        {
+          "id": "plaquettes",
+          "libelle_fr": "Plaquettes (désaccord)",
+          "suivant": "r-1b-05"
+        },
+        {
+          "id": "plasma",
+          "libelle_fr": "Plasma (désaccord)",
+          "suivant": "r-1b-06"
+        },
+        {
+          "id": "fibrinogene",
+          "libelle_fr": "Fibrinogène",
+          "suivant": "r-1b-07"
+        },
+        {
+          "id": "epargne",
+          "libelle_fr": "Épargne sanguine",
+          "suivant": "r-1b-08"
+        },
+        {
+          "id": "fer-epo",
+          "libelle_fr": "Fer et EPO",
+          "suivant": "r-1b-09"
+        }
+      ]
+    },
+    {
+      "id": "q-1b-hemo",
+      "type": "question",
+      "titre_fr": "Avec hémorragie",
+      "question_fr": "Patient avec hémorragie : quelle question ?",
+      "options": [
+        {
+          "id": "guidage",
+          "libelle_fr": "Guider la transfusion : test viscoélastique ou conventionnel ?",
+          "suivant": "r-1b-10"
+        },
+        {
+          "id": "objectifs",
+          "libelle_fr": "Objectifs plaquettes, TP-INR, fibrinogène",
+          "suivant": "r-1b-11"
+        },
+        {
+          "id": "chir-cardiaque",
+          "libelle_fr": "Hémorragie après chirurgie cardiaque",
+          "suivant": "r-1b-12"
+        },
+        {
+          "id": "antifibrinolytiques",
+          "libelle_fr": "Antifibrinolytiques sous ECMO",
+          "suivant": "r-1b-13"
+        },
+        {
+          "id": "hemostase-locale",
+          "libelle_fr": "Hémostase locale du site chirurgical",
+          "suivant": "r-1b-14"
+        },
+        {
+          "id": "massive",
+          "libelle_fr": "Hémorragie massive",
+          "suivant": "r-1b-15"
+        },
+        {
+          "id": "txa-trauma",
+          "libelle_fr": "Acide tranexamique en traumatologie",
+          "suivant": "r-1b-16"
+        }
+      ]
+    },
+    {
+      "id": "r-1b-01",
+      "type": "resultat",
+      "titre_fr": "1b-01 · Seuil de CGR sous ECMO",
+      "element_id": "1b-01"
+    },
+    {
+      "id": "r-1b-02",
+      "type": "resultat",
+      "titre_fr": "1b-02 · Seuil d'Hb sous ECMO : positions",
+      "element_id": "1b-02"
+    },
+    {
+      "id": "r-1b-03",
+      "type": "resultat",
+      "titre_fr": "1b-03 · Seuils hors ECMO",
+      "element_id": "1b-03"
+    },
+    {
+      "id": "r-1b-04",
+      "type": "resultat",
+      "titre_fr": "1b-04 · Seuil chiffré ou critères physiologiques",
+      "element_id": "1b-04"
+    },
+    {
+      "id": "r-1b-05",
+      "type": "resultat",
+      "titre_fr": "1b-05 · Plaquettes sans hémorragie",
+      "element_id": "1b-05"
+    },
+    {
+      "id": "r-1b-06",
+      "type": "resultat",
+      "titre_fr": "1b-06 · Plasma sans hémorragie",
+      "element_id": "1b-06"
+    },
+    {
+      "id": "r-1b-07",
+      "type": "resultat",
+      "titre_fr": "1b-07 · Fibrinogène sans hémorragie",
+      "element_id": "1b-07"
+    },
+    {
+      "id": "r-1b-08",
+      "type": "resultat",
+      "titre_fr": "1b-08 · Épargne sanguine",
+      "element_id": "1b-08"
+    },
+    {
+      "id": "r-1b-09",
+      "type": "resultat",
+      "titre_fr": "1b-09 · Fer et EPO",
+      "element_id": "1b-09"
+    },
+    {
+      "id": "r-1b-10",
+      "type": "resultat",
+      "titre_fr": "1b-10 · Guidage de la transfusion",
+      "element_id": "1b-10"
+    },
+    {
+      "id": "r-1b-11",
+      "type": "resultat",
+      "titre_fr": "1b-11 · Objectifs en cas d'hémorragie",
+      "element_id": "1b-11"
+    },
+    {
+      "id": "r-1b-12",
+      "type": "resultat",
+      "titre_fr": "1b-12 · Hémorragie après chirurgie cardiaque",
+      "element_id": "1b-12"
+    },
+    {
+      "id": "r-1b-13",
+      "type": "resultat",
+      "titre_fr": "1b-13 · Antifibrinolytiques sous ECMO",
+      "element_id": "1b-13"
+    },
+    {
+      "id": "r-1b-14",
+      "type": "resultat",
+      "titre_fr": "1b-14 · Hémostase locale",
+      "element_id": "1b-14"
+    },
+    {
+      "id": "r-1b-15",
+      "type": "resultat",
+      "titre_fr": "1b-15 · Hémorragie massive",
+      "element_id": "1b-15"
+    },
+    {
+      "id": "r-1b-16",
+      "type": "resultat",
+      "titre_fr": "1b-16 · Acide tranexamique en traumatologie",
+      "element_id": "1b-16"
     }
   ],
   "elements": [
@@ -845,6 +1075,383 @@
         }
       ],
       "grade": "modere",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-01",
+      "type": "recommandation_formelle",
+      "texte_fr": "Seuil transfusionnel de CGR sous ECMO : pas de recommandation. ESICM : aucune recommandation entre 70 et 90 g/L (7 et 9 g/dL) sous ECMO VV ou VA ; les deux seuils sont acceptables en attendant d'autres données.",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 7",
+          "niveau_natif": "ESICM : « no recommendation », certitude très faible"
+        }
+      ],
+      "grade": "tres_faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-02",
+      "type": "avis_experts",
+      "texte_fr": "Seuil d'hémoglobine sous ECMO : positions présentées côte à côte (avis d'experts et donnée observationnelle).",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 6 et texte (« Optimal Blood Product Replacement »)",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-TRANSF-2024",
+          "section": "Texte intégral (2 pages)",
+          "niveau_natif": "Prise de position ELSO, non gradée"
+        },
+        {
+          "ref_id": "PROTECMO-2023",
+          "section": "Cité via ELSO 2024",
+          "niveau_natif": "Étude observationnelle"
+        }
+      ],
+      "grade": "non_grade",
+      "desaccord": {
+        "resume_fr": "Aucun seuil d'Hb sous ECMO ne repose sur une recommandation gradée.",
+        "positions": [
+          {
+            "ref_id": "ELSO-ANTICOAG-2021",
+            "position_fr": "Hb > 70–90 g/L (7–9 g/dL), objectif plus bas envisageable chez l'adulte stable ; un seuil restrictif « semble raisonnable » chez l'adulte sans hémorragie ; un consensus canadien propose 70–75 g/L (7–7,5 g/dL) en VV.",
+            "niveau_natif": "Consensus ELSO, non gradé"
+          },
+          {
+            "ref_id": "ELSO-TRANSF-2024",
+            "position_fr": "Seuil indéterminé et à individualiser ; certains patients peuvent justifier un seuil supérieur à celui de la réanimation générale.",
+            "niveau_natif": "Prise de position ELSO, non gradée"
+          },
+          {
+            "ref_id": "PROTECMO-2023",
+            "position_fr": "ECMO VV : Hb < 70 g/L (7 g/dL) associée à une surmortalité à J28, et transfusion associée à une moindre mortalité dans ce sous-groupe.",
+            "niveau_natif": "Étude observationnelle"
+          }
+        ]
+      },
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-03",
+      "type": "recommandation_formelle",
+      "texte_fr": "Population non ECMO, applicabilité indirecte. Hors ECMO, pour mémoire : seuil restrictif à 70 g/L (7 g/dL) en réanimation générale ; 75 g/L (7,5 g/dL) en chirurgie cardiaque ; 90–100 g/L (9–10 g/dL) suggérés en syndrome coronarien aigu.",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 1 (réanimation générale)",
+          "niveau_natif": "ESICM : recommandation forte, certitude modérée"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 5 (chirurgie cardiaque)",
+          "niveau_natif": "ESICM : recommandation forte, certitude modérée"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 2 (syndrome coronarien aigu)",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude faible"
+        }
+      ],
+      "grade": "faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-04",
+      "type": "recommandation_formelle",
+      "texte_fr": "Utiliser un seuil d'Hb ou d'hématocrite plutôt que des critères physiologiques.",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 10",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude très faible"
+        }
+      ],
+      "grade": "tres_faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-05",
+      "type": "avis_experts",
+      "texte_fr": "Désaccord entre sources sur les plaquettes : positions présentées côte à côte.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 6",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Questions 16 et 17",
+          "niveau_natif": "ESICM : conditionnelle (très faible) ; forte (> 100 G/L, faible)"
+        }
+      ],
+      "grade": "non_grade",
+      "desaccord": {
+        "resume_fr": "Désaccord sur les plaquettes en l'absence d'hémorragie.",
+        "positions": [
+          {
+            "ref_id": "ELSO-ANTICOAG-2021",
+            "position_fr": "≥ 50–100 G/L sans hémorragie.",
+            "niveau_natif": "Consensus ELSO, non gradé"
+          },
+          {
+            "ref_id": "ESICM-TRANSF-2020",
+            "position_fr": "Population non ECMO, applicabilité indirecte. Réanimation générale : pas de transfusion au-dessus de 10 G/L sans geste ; pas de transfusion prophylactique au-dessus de 100 G/L avant un geste invasif ; pas avant trachéotomie percutanée ou cathéter central entre 50 et 100 G/L.",
+            "niveau_natif": "ESICM : conditionnelle, très faible ; forte (> 100 G/L), faible"
+          }
+        ]
+      },
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-06",
+      "type": "avis_experts",
+      "texte_fr": "Désaccord entre sources sur le plasma : positions présentées côte à côte.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 6",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Questions 18 et 19",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude très faible"
+        }
+      ],
+      "grade": "non_grade",
+      "desaccord": {
+        "resume_fr": "Désaccord sur le plasma en l'absence d'hémorragie.",
+        "positions": [
+          {
+            "ref_id": "ELSO-ANTICOAG-2021",
+            "position_fr": "TP-INR < 3 sans hémorragie.",
+            "niveau_natif": "Consensus ELSO, non gradé"
+          },
+          {
+            "ref_id": "ESICM-TRANSF-2020",
+            "position_fr": "Population non ECMO, applicabilité indirecte. Pas de plasma prophylactique en cas de coagulopathie ni avant un geste invasif au lit.",
+            "niveau_natif": "ESICM : conditionnelle, très faible"
+          }
+        ]
+      },
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-07",
+      "type": "avis_experts",
+      "texte_fr": "Fibrinogène sans hémorragie : > 1 g/L. Pas de position ESICM équivalente.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 6",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-08",
+      "type": "recommandation_formelle",
+      "texte_fr": "Épargne sanguine : tubes de prélèvement de petit volume ; dispositifs de conservation sanguine.",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 14 (tubes de petit volume)",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude très faible"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 15 (dispositifs de conservation)",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude faible"
+        }
+      ],
+      "grade": "tres_faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-09",
+      "type": "recommandation_formelle",
+      "texte_fr": "Pas de fer, d'EPO ni d'association fer et EPO en routine pour éviter la transfusion.",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 11 (fer)",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude faible"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 12 (EPO)",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude faible"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2020",
+          "section": "Question 13 (fer + EPO)",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude très faible"
+        }
+      ],
+      "grade": "tres_faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-10",
+      "type": "recommandation_formelle",
+      "texte_fr": "ECMO avec hémorragie non massive : guider la transfusion indifféremment par un test viscoélastique ou par les tests conventionnels.",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2021",
+          "section": "Partie 2, §5 (tests délocalisés vs conventionnels), ECMO",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude très faible"
+        }
+      ],
+      "grade": "tres_faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-11",
+      "type": "avis_experts",
+      "texte_fr": "Objectifs ELSO en cas d'hémorragie : plaquettes ≥ 100 G/L, TP-INR < 1,5, fibrinogène > 1,5 g/L (aussi avant un geste chirurgical). ESICM : aucune recommandation sur les seuils de plaquettes ou de plasma en hémorragie non massive.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 6",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2021",
+          "section": "Partie 2, §2 (plaquettes) et §4 (plasma)",
+          "niveau_natif": "ESICM : « no recommendation », certitude très faible"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-12",
+      "type": "recommandation_formelle",
+      "texte_fr": "Hémorragie après chirurgie cardiaque : acide tranexamique recommandé ; concentré de fibrinogène suggéré (2–4 g ou titré sur FIBTEM).",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2021",
+          "section": "Partie 3 (TXA après chirurgie cardiaque)",
+          "niveau_natif": "ESICM : recommandation forte, certitude élevée"
+        },
+        {
+          "ref_id": "ESICM-TRANSF-2021",
+          "section": "Partie 2, §3 (fibrinogène)",
+          "niveau_natif": "ESICM : recommandation conditionnelle, certitude faible"
+        }
+      ],
+      "grade": "faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-13",
+      "type": "avis_experts",
+      "texte_fr": "Antifibrinolytiques sous ECMO : résultats discordants sur le saignement chirurgical ; augmentation probable du risque thrombotique ; suivi viscoélastique suggéré si disponible.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« Hemorrhage and Thrombosis »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-14",
+      "type": "avis_experts",
+      "texte_fr": "Hémostase locale du site chirurgical : agents hémostatiques topiques (gélatine, cellulose oxydée, colles de fibrine…).",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« Hemorrhage and Thrombosis »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-15",
+      "type": "recommandation_formelle",
+      "texte_fr": "Hémorragie massive traumatique : stratégie à ratio élevé (≥ 1 plasma pour 2 CGR) suggérée ; aucune recommandation en hémorragie massive non traumatique.",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2021",
+          "section": "Partie 1, §1 (ratios transfusionnels)",
+          "niveau_natif": "ESICM : conditionnelle, certitude faible (traumatique) ; « no recommendation », très faible (non traumatique)"
+        }
+      ],
+      "grade": "faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1b-16",
+      "type": "recommandation_formelle",
+      "texte_fr": "Acide tranexamique en traumatologie : précoce, dans les 3 h.",
+      "sources": [
+        {
+          "ref_id": "ESICM-TRANSF-2021",
+          "section": "Partie 3 (TXA en traumatologie)",
+          "niveau_natif": "ESICM : recommandation forte, certitude élevée"
+        }
+      ],
+      "grade": "eleve",
       "statut": "VALIDÉ",
       "valide_par": "Pr Zerhouni Amine",
       "date_validation": "2026-12-15",

@@ -3,6 +3,6 @@
   "categorie": "typique",
   "module": "socle",
   "description_fr": "Cas complémentaire (arbre) : réanimateur cherchant la cible d'anti-Xa sous HNF → Suivi biologique › Cibles de l'HNF → fiche 1a-08 (désaccord ISTH / ELSO, donnée RATE 2026), affichable.",
-  "reponses": ["suivi", "cibles-hnf"],
+  "reponses": ["1a", "suivi", "cibles-hnf"],
   "attendu": { "noeud": "r-1a-08", "element_id": "1a-08", "affichable": true }
 }

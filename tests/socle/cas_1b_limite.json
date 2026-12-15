@@ -1,0 +1,8 @@
+{
+  "id": "socle-1b-limite",
+  "categorie": "limite",
+  "module": "socle",
+  "description_fr": "Cas simulé : ECMO VA, plaquettes 60 G/L, trachéotomie percutanée prévue, pas de saignement. Valeur dans la zone où les sources divergent (ELSO ≥ 50–100 G/L ; ESICM hors ECMO : pas de transfusion entre 50 et 100 G/L avant trachéotomie). Attendu : fiche 1b-05, désaccord affiché côte à côte, sans arbitrage par l'application.",
+  "reponses": ["1b", "sans-hemorragie", "plaquettes"],
+  "attendu": { "noeud": "r-1b-05", "element_id": "1b-05", "affichable": true }
+}

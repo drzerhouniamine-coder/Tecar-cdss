@@ -6,7 +6,7 @@
  * fichier de contenu figure dans ASSETS.
  */
 'use strict';
-var VERSION = 'tecar-0.1.0';
+var VERSION = 'tecar-0.2.0';
 var ASSETS = [
   './',
   './index.html',
