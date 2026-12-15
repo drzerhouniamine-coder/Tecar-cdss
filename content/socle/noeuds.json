@@ -1,0 +1,854 @@
+{
+  "schema": "../schemas/module.schema.json",
+  "module": "socle",
+  "version": "0.1.0",
+  "titre_fr": "Socle commun — 1a Anticoagulation",
+  "titre_en": "Common core — 1a Anticoagulation",
+  "description_fr": "Sous-module 1a : anticoagulation sous ECMO (adulte). Sources : ELSO 2021, ISTH 2023, ASH 2018, Lo 2006 ; essai RATE 2026 en donnée récente. Aucune dose d'ITD ni bolus d'HNF n'est affiché. Validé le 15/12/2026 par Pr Zerhouni Amine. Sous-modules 1b à 1e en préparation.",
+  "libelle_demarrer_fr": "▶ Anticoagulation : parcourir les fiches",
+  "libelle_demarrer_en": "▶ Anticoagulation: browse the cards",
+  "racine": "q-1a",
+  "noeuds": [
+    {
+      "id": "q-1a",
+      "type": "question",
+      "titre_fr": "1a Anticoagulation",
+      "question_fr": "Anticoagulation sous ECMO : quel thème ?",
+      "aide_fr": "Navigation par thème. Chaque fiche correspond à une ligne validée (1a-01 à 1a-25).",
+      "options": [
+        {
+          "id": "agent",
+          "libelle_fr": "Choix de l'agent et stratégie",
+          "suivant": "q-agent"
+        },
+        {
+          "id": "suivi",
+          "libelle_fr": "Suivi biologique et cibles",
+          "suivant": "q-suivi"
+        },
+        {
+          "id": "tih",
+          "libelle_fr": "Thrombopénie induite par l'héparine (TIH)",
+          "suivant": "q-tih"
+        }
+      ]
+    },
+    {
+      "id": "q-agent",
+      "type": "question",
+      "titre_fr": "Choix de l'agent",
+      "question_fr": "Choix de l'agent : quelle situation ?",
+      "options": [
+        {
+          "id": "premiere-intention",
+          "libelle_fr": "Agent de première intention",
+          "suivant": "r-1a-01"
+        },
+        {
+          "id": "tih-echec-hnf",
+          "libelle_fr": "TIH confirmée ou suspectée, ou échec de l'HNF",
+          "suivant": "r-1a-02"
+        },
+        {
+          "id": "itd-hors-tih",
+          "libelle_fr": "ITD hors TIH ?",
+          "suivant": "r-1a-03"
+        },
+        {
+          "id": "precautions",
+          "libelle_fr": "Précautions et antidote selon l'agent",
+          "suivant": "r-1a-04"
+        },
+        {
+          "id": "dose-itd",
+          "libelle_fr": "Dose d'un ITD",
+          "suivant": "r-1a-05"
+        },
+        {
+          "id": "sans-anticoag",
+          "libelle_fr": "Hémorragie / absence d'anticoagulation",
+          "suivant": "r-1a-06"
+        }
+      ]
+    },
+    {
+      "id": "q-suivi",
+      "type": "question",
+      "titre_fr": "Suivi biologique",
+      "question_fr": "Suivi biologique : quelle question ?",
+      "options": [
+        {
+          "id": "test-hnf",
+          "libelle_fr": "Quel test pour suivre l'HNF ?",
+          "suivant": "r-1a-07"
+        },
+        {
+          "id": "cibles-hnf",
+          "libelle_fr": "Cibles de l'HNF (désaccord)",
+          "suivant": "r-1a-08"
+        },
+        {
+          "id": "anti-xa-hors-cible",
+          "libelle_fr": "Anti-Xa hors cible",
+          "suivant": "r-1a-09"
+        },
+        {
+          "id": "discordance",
+          "libelle_fr": "Discordance anti-Xa / TCA",
+          "suivant": "r-1a-10"
+        },
+        {
+          "id": "interferences",
+          "libelle_fr": "Interférences analytiques",
+          "suivant": "r-1a-11"
+        },
+        {
+          "id": "act",
+          "libelle_fr": "ACT",
+          "suivant": "r-1a-12"
+        },
+        {
+          "id": "viscoelastiques",
+          "libelle_fr": "Tests viscoélastiques",
+          "suivant": "r-1a-13"
+        },
+        {
+          "id": "calendrier",
+          "libelle_fr": "Calendrier des bilans",
+          "suivant": "r-1a-14"
+        },
+        {
+          "id": "antithrombine",
+          "libelle_fr": "Antithrombine (désaccord partiel)",
+          "suivant": "r-1a-15"
+        },
+        {
+          "id": "suivi-itd",
+          "libelle_fr": "Suivi des ITD",
+          "suivant": "r-1a-16"
+        }
+      ]
+    },
+    {
+      "id": "q-tih",
+      "type": "question",
+      "titre_fr": "TIH",
+      "question_fr": "Thrombopénie induite par l'héparine : quelle étape ?",
+      "aide_fr": "Le calculateur « Score 4T » est accessible depuis le sommaire du module.",
+      "options": [
+        {
+          "id": "depistage",
+          "libelle_fr": "Dépistage (numération plaquettaire)",
+          "suivant": "r-1a-17"
+        },
+        {
+          "id": "probabilite",
+          "libelle_fr": "Estimer la probabilité clinique",
+          "suivant": "r-1a-18"
+        },
+        {
+          "id": "4t-faible",
+          "libelle_fr": "Score 4T faible",
+          "suivant": "r-1a-19"
+        },
+        {
+          "id": "4t-tests",
+          "libelle_fr": "Score 4T intermédiaire ou élevé : tests",
+          "suivant": "r-1a-20"
+        },
+        {
+          "id": "4t-conduite",
+          "libelle_fr": "Score 4T intermédiaire ou élevé : conduite",
+          "suivant": "r-1a-21"
+        },
+        {
+          "id": "immuno-negatif",
+          "libelle_fr": "Immunodosage négatif",
+          "suivant": "r-1a-22"
+        },
+        {
+          "id": "choix-itd-rea",
+          "libelle_fr": "Choix de l'ITD en réanimation",
+          "suivant": "r-1a-23"
+        },
+        {
+          "id": "plaquettes",
+          "libelle_fr": "Transfusion plaquettaire",
+          "suivant": "r-1a-24"
+        },
+        {
+          "id": "avk",
+          "libelle_fr": "Relais par AVK",
+          "suivant": "r-1a-25"
+        }
+      ]
+    },
+    {
+      "id": "r-1a-01",
+      "type": "resultat",
+      "titre_fr": "1a-01 · Agent de première intention",
+      "element_id": "1a-01"
+    },
+    {
+      "id": "r-1a-02",
+      "type": "resultat",
+      "titre_fr": "1a-02 · TIH ou échec de l'HNF",
+      "element_id": "1a-02"
+    },
+    {
+      "id": "r-1a-03",
+      "type": "resultat",
+      "titre_fr": "1a-03 · ITD hors TIH",
+      "element_id": "1a-03"
+    },
+    {
+      "id": "r-1a-04",
+      "type": "resultat",
+      "titre_fr": "1a-04 · Précautions selon l'agent",
+      "element_id": "1a-04"
+    },
+    {
+      "id": "r-1a-05",
+      "type": "resultat",
+      "titre_fr": "1a-05 · Dose des ITD",
+      "element_id": "1a-05"
+    },
+    {
+      "id": "r-1a-06",
+      "type": "resultat",
+      "titre_fr": "1a-06 · Absence ou interruption de l'anticoagulation",
+      "element_id": "1a-06"
+    },
+    {
+      "id": "r-1a-07",
+      "type": "resultat",
+      "titre_fr": "1a-07 · Test de suivi de l'HNF",
+      "element_id": "1a-07"
+    },
+    {
+      "id": "r-1a-08",
+      "type": "resultat",
+      "titre_fr": "1a-08 · Cibles de l'HNF",
+      "element_id": "1a-08"
+    },
+    {
+      "id": "r-1a-09",
+      "type": "resultat",
+      "titre_fr": "1a-09 · Anti-Xa hors cible",
+      "element_id": "1a-09"
+    },
+    {
+      "id": "r-1a-10",
+      "type": "resultat",
+      "titre_fr": "1a-10 · Discordance anti-Xa / TCA",
+      "element_id": "1a-10"
+    },
+    {
+      "id": "r-1a-11",
+      "type": "resultat",
+      "titre_fr": "1a-11 · Interférences analytiques",
+      "element_id": "1a-11"
+    },
+    {
+      "id": "r-1a-12",
+      "type": "resultat",
+      "titre_fr": "1a-12 · ACT",
+      "element_id": "1a-12"
+    },
+    {
+      "id": "r-1a-13",
+      "type": "resultat",
+      "titre_fr": "1a-13 · Tests viscoélastiques",
+      "element_id": "1a-13"
+    },
+    {
+      "id": "r-1a-14",
+      "type": "resultat",
+      "titre_fr": "1a-14 · Calendrier des bilans",
+      "element_id": "1a-14"
+    },
+    {
+      "id": "r-1a-15",
+      "type": "resultat",
+      "titre_fr": "1a-15 · Antithrombine",
+      "element_id": "1a-15"
+    },
+    {
+      "id": "r-1a-16",
+      "type": "resultat",
+      "titre_fr": "1a-16 · Suivi des ITD",
+      "element_id": "1a-16"
+    },
+    {
+      "id": "r-1a-17",
+      "type": "resultat",
+      "titre_fr": "1a-17 · Dépistage de la TIH",
+      "element_id": "1a-17"
+    },
+    {
+      "id": "r-1a-18",
+      "type": "resultat",
+      "titre_fr": "1a-18 · Probabilité clinique de TIH",
+      "element_id": "1a-18"
+    },
+    {
+      "id": "r-1a-19",
+      "type": "resultat",
+      "titre_fr": "1a-19 · Score 4T faible",
+      "element_id": "1a-19"
+    },
+    {
+      "id": "r-1a-20",
+      "type": "resultat",
+      "titre_fr": "1a-20 · Score 4T intermédiaire ou élevé : tests",
+      "element_id": "1a-20"
+    },
+    {
+      "id": "r-1a-21",
+      "type": "resultat",
+      "titre_fr": "1a-21 · Score 4T intermédiaire ou élevé : conduite",
+      "element_id": "1a-21"
+    },
+    {
+      "id": "r-1a-22",
+      "type": "resultat",
+      "titre_fr": "1a-22 · Immunodosage négatif",
+      "element_id": "1a-22"
+    },
+    {
+      "id": "r-1a-23",
+      "type": "resultat",
+      "titre_fr": "1a-23 · Choix de l'ITD en réanimation",
+      "element_id": "1a-23"
+    },
+    {
+      "id": "r-1a-24",
+      "type": "resultat",
+      "titre_fr": "1a-24 · Transfusion plaquettaire",
+      "element_id": "1a-24"
+    },
+    {
+      "id": "r-1a-25",
+      "type": "resultat",
+      "titre_fr": "1a-25 · Relais par AVK",
+      "element_id": "1a-25"
+    }
+  ],
+  "elements": [
+    {
+      "id": "1a-01",
+      "type": "avis_experts",
+      "texte_fr": "Héparine non fractionnée (HNF) intraveineuse en première intention sous ECMO.",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§3.1",
+          "niveau_natif": "ISTH : « we recommend » (avis d'experts, non gradé)"
+        },
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« Anticoagulants »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-02",
+      "type": "avis_experts",
+      "texte_fr": "TIH confirmée ou suspectée : passer à un inhibiteur direct de la thrombine (ITD). Ce passage peut aussi être envisagé en cas d'échec de l'HNF, par exemple une résistance à l'héparine.",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§8.1",
+          "niveau_natif": "ISTH : « we recommend » (avis d'experts, non gradé)"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-03",
+      "type": "avis_experts",
+      "texte_fr": "ITD hors TIH : supériorité sur l'HNF non démontrée ; des essais randomisés sont nécessaires avant de les utiliser en première intention.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« Anticoagulants »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-04",
+      "type": "avis_experts",
+      "texte_fr": "Bivalirudine : prudence en bas débit ou en stase (thrombus intracardiaque, lignes à bas débit), en dysfonction rénale ; pas d'antidote. Argatroban : métabolisme hépatique, prudence en insuffisance hépatique ; pas d'antidote. HNF : antidote = protamine.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 1 et texte",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§8.2.1",
+          "niveau_natif": "ISTH : avis d'experts, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-05",
+      "type": "avis_experts",
+      "texte_fr": "Aucune dose d'ITD n'est affichée par l'application : se référer au protocole institutionnel.",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§8.2.1 et §8.3.1",
+          "niveau_natif": "ISTH : « we recommend » des protocoles institutionnels (avis d'experts, non gradé)"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-06",
+      "type": "avis_experts",
+      "texte_fr": "Absence d'anticoagulation en routine : non suggérée (ISTH). En VV, l'absence d'anticoagulation ne peut pas encore être recommandée en routine ; en VA, l'anticoagulation de routine est recommandée (ELSO). En cas d'hémorragie excessive, une interruption de l'HNF de 4 à 6 h est raisonnable, jusqu'à 12 h ou plus si le saignement persiste, en réévaluant fréquemment la thrombose du circuit (ELSO).",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§9",
+          "niveau_natif": "ISTH : « we suggest against » (avis d'experts, non gradé)"
+        },
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« Adult ECMO » et « Hemorrhage and Thrombosis »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-07",
+      "type": "avis_experts",
+      "texte_fr": "Suivi de l'HNF : anti-Xa suggéré (ISTH). La méthode optimale reste inconnue ; disposer au minimum d'un test plasmatique et d'un test sur sang total (ELSO).",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§3.2",
+          "niveau_natif": "ISTH : « we suggest » (avis d'experts, non gradé)"
+        },
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« Therapeutic Monitoring »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-08",
+      "type": "avis_experts",
+      "texte_fr": "Désaccord entre sources sur les cibles de l'HNF : l'application n'impose pas de cible unique ; les positions sont présentées côte à côte.",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§3.3 et §3.3.1",
+          "niveau_natif": "ISTH : « we suggest » (avis d'experts, non gradé)"
+        },
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableaux 4 et 5",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "RATE-2026",
+          "section": "Résultats (critère principal composite à 6 mois)",
+          "niveau_natif": "Essai randomisé (n = 330), non intégré aux recommandations"
+        }
+      ],
+      "grade": "non_grade",
+      "desaccord": {
+        "resume_fr": "Positions ISTH et ELSO côte à côte ; donnée récente de l'essai RATE (2026), postérieure aux deux recommandations, présentée à titre d'information.",
+        "positions": [
+          {
+            "ref_id": "ISTH-ECMO-2023",
+            "position_fr": "Anti-Xa 0,3–0,5 U/mL ; à défaut, TCA 50–70 s (ou 2–2,5 × la normale) ou ACT 180–220 s.",
+            "niveau_natif": "ISTH : « we suggest » (avis d'experts, non gradé)"
+          },
+          {
+            "ref_id": "ELSO-ANTICOAG-2021",
+            "position_fr": "Trois plages d'anti-Xa au choix du centre (0,3–0,5 ; 0,4–0,6 ; 0,5–0,7 U/mL) ; l'algorithme de discordance se réfère à anti-Xa 0,3–0,7 U/mL et TCA 60–90 s.",
+            "niveau_natif": "Consensus ELSO, non gradé"
+          },
+          {
+            "ref_id": "RATE-2026",
+            "position_fr": "Donnée récente : TCA 1,5–2 × la valeur de base et HBPM curative non inférieurs à TCA 2–2,5 × sur un critère composite à 6 mois ; moins d'hémorragies graves, différence non significative.",
+            "niveau_natif": "Essai randomisé, non intégré aux recommandations"
+          }
+        ]
+      },
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-09",
+      "type": "avis_experts",
+      "texte_fr": "Anti-Xa hors cible : ajuster le débit d'HNF de ±10–20 %.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 4",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-10",
+      "type": "avis_experts",
+      "texte_fr": "Discordance anti-Xa/TCA. Anti-Xa bas : augmenter l'HNF, sauf si le TCA est haut (évoquer un déficit en facteurs, PFC). Anti-Xa normal et TCA bas : évoquer un état d'hypercoagulabilité. Anti-Xa normal et TCA haut : refaire le TCA, PFC s'il reste haut. Anti-Xa haut et TCA haut : diminuer l'HNF. Anti-Xa haut avec TCA bas ou normal : refaire le bilan.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 5",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-11",
+      "type": "avis_experts",
+      "texte_fr": "Interférences : anti-Xa faussement bas si Hb libre > 50 mg/dL, triglycérides > 500 mg/dL ou bilirubine > 6 mg/dL (ELSO). L'hémolyse raccourcit le TCA et abaisse l'anti-Xa ; la bilirubine allonge le TCA et abaisse l'anti-Xa (ISTH).",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 2",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§4",
+          "niveau_natif": "ISTH : avis d'experts, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-12",
+      "type": "avis_experts",
+      "texte_fr": "ACT : résultats non interchangeables entre appareils ; modifié par les plaquettes, le fibrinogène, la température et l'hémodilution ; non validé pour les ITD.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« ACT » et Tableau 2",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-13",
+      "type": "avis_experts",
+      "texte_fr": "Tests viscoélastiques : non validés pour prédire le saignement. Aucun test ne prédit le risque hémorragique ou thrombotique sous ECMO.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« VHA »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§6–7",
+          "niveau_natif": "ISTH : avis d'experts, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-14",
+      "type": "avis_experts",
+      "texte_fr": "Calendrier suggéré : ACT toutes les 1–2 h ; TCA, anti-Xa et plaquettes toutes les 6–12 h ; TP-INR, fibrinogène et NFS toutes les 12–24 h ; Hb libre quotidienne ; AT et test viscoélastique quotidiens ou selon besoin. Patient stable sans saignement ni thrombose : un bilan par jour est raisonnable.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "Tableau 3 (adapté du Red Book 2017)",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-15",
+      "type": "avis_experts",
+      "texte_fr": "Désaccord partiel entre sources sur l'antithrombine (AT) : positions présentées côte à côte.",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§7.1.1",
+          "niveau_natif": "ISTH : « we suggest » (avis d'experts, non gradé)"
+        },
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "« Antithrombin » et Tableau 6",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "desaccord": {
+        "resume_fr": "Désaccord partiel sur la supplémentation en antithrombine.",
+        "positions": [
+          {
+            "ref_id": "ISTH-ECMO-2023",
+            "position_fr": "Surveiller l'AT en cas de thrombose ; pas de supplémentation systématique.",
+            "niveau_natif": "ISTH : « we suggest » (avis d'experts, non gradé)"
+          },
+          {
+            "ref_id": "ELSO-ANTICOAG-2021",
+            "position_fr": "Envisager une supplémentation si l'HNF est à dose maximale sans atteindre la cible (AT > 50–80 %).",
+            "niveau_natif": "Consensus ELSO, non gradé"
+          }
+        ]
+      },
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-16",
+      "type": "avis_experts",
+      "texte_fr": "ITD : suivi par le TCA, avec des cibles d'argatroban à 2–2,5 × la normale et de bivalirudine à 1,5–2 × la normale. Risque de sous-dosage si le TCA est confondu (CIVD, insuffisance hépatique).",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§8.2.2, §8.2.3, §8.3.2, §8.3.3",
+          "niveau_natif": "ISTH : « we suggest » (avis d'experts, non gradé)"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-17",
+      "type": "recommandation_formelle",
+      "texte_fr": "Dépistage par numération plaquettaire : au moins tous les 2–3 jours sous HNF (ISTH). Patients à risque élevé : au moins un jour sur deux, de J4 à J14, ou dès J0 en cas d'héparine reçue dans les 30 jours (ASH).",
+      "sources": [
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§3.1",
+          "niveau_natif": "ISTH : avis d'experts, non gradé"
+        },
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandation 1.1.b",
+          "niveau_natif": "ASH : recommandation conditionnelle, certitude très faible"
+        }
+      ],
+      "grade": "tres_faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-18",
+      "type": "recommandation_formelle",
+      "texte_fr": "Utiliser le score 4T plutôt qu'une impression clinique.",
+      "sources": [
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandation 2.1",
+          "niveau_natif": "ASH : recommandation forte, certitude modérée"
+        }
+      ],
+      "grade": "modere",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-19",
+      "type": "recommandation_formelle",
+      "texte_fr": "Score 4T faible : ni test biologique, ni traitement empirique.",
+      "sources": [
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandations 2.2 et 2.3",
+          "niveau_natif": "ASH : recommandation forte, certitude modérée"
+        }
+      ],
+      "grade": "modere",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-20",
+      "type": "recommandation_formelle",
+      "texte_fr": "Score 4T intermédiaire ou élevé : immunodosage ; test fonctionnel si positif.",
+      "sources": [
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandation 2.1",
+          "niveau_natif": "ASH : forte (immunodosage), conditionnelle (test fonctionnel), certitude modérée"
+        }
+      ],
+      "grade": "modere",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-21",
+      "type": "recommandation_formelle",
+      "texte_fr": "Score 4T intermédiaire ou élevé : arrêt de l'héparine. Sous ECMO, le circuit impose une anticoagulation : ITD à dose curative.",
+      "sources": [
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandations 2.4 à 2.6",
+          "niveau_natif": "ASH : recommandation forte, certitude modérée"
+        },
+        {
+          "ref_id": "ISTH-ECMO-2023",
+          "section": "§8.1",
+          "niveau_natif": "ISTH : « we recommend » (avis d'experts, non gradé)"
+        }
+      ],
+      "grade": "modere",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-22",
+      "type": "recommandation_formelle",
+      "texte_fr": "Immunodosage négatif : arrêter l'anticoagulant non hépariné et reprendre l'héparine si elle est indiquée.",
+      "sources": [
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandations 2.7 et 2.8",
+          "niveau_natif": "ASH : recommandation forte, certitude modérée"
+        }
+      ],
+      "grade": "modere",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-23",
+      "type": "recommandation_formelle",
+      "texte_fr": "En réanimation, avec un risque hémorragique ou un geste urgent probable : préférer l'argatroban ou la bivalirudine (action courte). Éviter l'argatroban, ou réduire la dose, en Child-Pugh B ou C.",
+      "sources": [
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandation 3.1 (remarques)",
+          "niveau_natif": "ASH : recommandation conditionnelle, certitude très faible"
+        }
+      ],
+      "grade": "tres_faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-24",
+      "type": "recommandation_formelle",
+      "texte_fr": "Pas de transfusion plaquettaire systématique, sauf saignement actif ou risque hémorragique élevé.",
+      "sources": [
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandation 3.6",
+          "niveau_natif": "ASH : recommandation conditionnelle, certitude faible"
+        }
+      ],
+      "grade": "faible",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1a-25",
+      "type": "recommandation_formelle",
+      "texte_fr": "Pas d'AVK avant la récupération plaquettaire (≥ 150 G/L habituellement).",
+      "sources": [
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandation 3.5",
+          "niveau_natif": "ASH : recommandation forte, certitude modérée"
+        }
+      ],
+      "grade": "modere",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    }
+  ]
+}

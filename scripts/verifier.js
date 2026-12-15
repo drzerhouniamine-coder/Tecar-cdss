@@ -3,7 +3,8 @@
  * TECAR — scripts/verifier.js
  * Garde-fou de contenu. Échoue (code de sortie 1) si :
  *  - un fichier ne respecte pas son schéma ;
- *  - un élément n'a pas de source, ou cite une référence inexistante ;
+ *  - un élément n'a pas de source (seule exception : calculateur « arithmetique », sans
+ *    plage d'interprétation), ou cite une référence inexistante ;
  *  - un élément n'est pas VALIDÉ (hors démonstration explicitement marquée) ;
  *  - un élément VALIDÉ n'indique pas son validateur et sa date de validation ;
  *  - l'arbre est incohérent (cible absente, cycle) ;
@@ -45,7 +46,7 @@ function verifier(racine, opts) {
       if (!r) E.push(`${ou} source « ${s.ref_id} » absente des références`);
       else if (r._demo && !mod.demo) E.push(`${ou} référence fictive « ${s.ref_id} » utilisée hors module de démonstration`);
     });
-    if (!el.sources || !el.sources.length) E.push(`${ou} aucune source`);
+    if ((!el.sources || !el.sources.length) && !el.arithmetique) E.push(`${ou} aucune source`);
     if (el.desaccord) el.desaccord.positions.forEach(p => {
       if (!refs.has(p.ref_id)) E.push(`${ou} désaccord : référence « ${p.ref_id} » absente`);
     });
@@ -112,6 +113,8 @@ function verifier(racine, opts) {
       c.calculateurs.forEach(calc => {
         const ou = `[${m.id}/calc:${calc.id}]`;
         controlerElement(calc, mod, ou);
+        if (calc.arithmetique && calc.interpretation.length) E.push(`${ou} calculateur arithmétique : aucune plage d'interprétation autorisée`);
+        if (calc.arithmetique && calc.sources.length) E.push(`${ou} calculateur arithmétique : ne doit citer aucune source clinique`);
         let vars = [];
         try { vars = calcul.variables(calc.formule); } catch (e) { E.push(`${ou} formule invalide : ${e.message}`); }
         const decl = calc.entrees.map(e => e.id);

@@ -6,7 +6,7 @@
  * fichier de contenu figure dans ASSETS.
  */
 'use strict';
-var VERSION = 'tecar-0.0.1';
+var VERSION = 'tecar-0.1.0';
 var ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,9 @@ var ASSETS = [
   './content/references.json',
   './content/demo/noeuds.json',
   './content/demo/calculateurs.json',
-  './content/demo/references.demo.json'
+  './content/demo/references.demo.json',
+  './content/socle/noeuds.json',
+  './content/socle/calculateurs.json'
 ];
 
 self.addEventListener('install', function (e) {

@@ -1,0 +1,9 @@
+{
+  "id": "socle-1a-typique",
+  "categorie": "typique",
+  "module": "socle",
+  "description_fr": "Cas simulé : ECMO VV, J7 sous HNF. Plaquettes 210 → 80 G/L (chute 62 %, nadir ≥ 20 G/L) : 2 ; délai J7 : 2 ; pas de thrombose : 0 ; aucune autre cause retenue : 2. Score 4T = 6 → probabilité élevée, renvoi vers 1a-20 et 1a-21.",
+  "calculateur": "score-4t",
+  "valeurs": { "t": 2, "d": 2, "th": 0, "a": 2 },
+  "attendu": { "valeur": 6, "plage_id": "4t-eleve" }
+}

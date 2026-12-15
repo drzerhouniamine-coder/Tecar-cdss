@@ -89,3 +89,17 @@ test('échec si valide_par diffère du validateur déclaré', () => {
   });
   assert.ok(verifier(d).erreurs.some(e => /validateur déclaré/.test(e)));
 });
+
+const CS = 'content/socle/calculateurs.json';
+test('calculateur arithmétique : sans source admis, mais aucune plage d\'interprétation', () => {
+  const d = copie(({ lire, ecrire }) => {
+    const c = lire(CS); const a = c.calculateurs.find(x => x.arithmetique);
+    a.interpretation = [JSON.parse(JSON.stringify(c.calculateurs[0].interpretation[0]))]; ecrire(CS, c);
+  });
+  assert.ok(verifier(d).erreurs.some(e => /arithmétique : aucune plage/.test(e)));
+});
+
+test('un calculateur non arithmétique sans source échoue', () => {
+  const d = copie(({ lire, ecrire }) => { const c = lire(CS); c.calculateurs[0].sources = []; ecrire(CS, c); });
+  assert.ok(verifier(d).erreurs.some(e => /score-4t\] aucune source/.test(e)));
+});

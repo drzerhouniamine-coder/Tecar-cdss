@@ -46,6 +46,9 @@
       erreur_manquante: 'Valeur manquante',
       erreur_hors_plage: 'Hors plage de validité',
       erreur_resultat: 'Résultat non calculable',
+      erreur_non_entier: 'Valeur entière attendue',
+      valeurs_entieres: 'valeurs entières',
+      arithmetique: 'Conversion arithmétique, sans source clinique ni interprétation',
       aucune_interpretation: 'Aucune interprétation définie pour cette valeur.',
       pied_avertissement: 'Outil d\'aide à la décision et d\'enseignement. Ne remplace pas le jugement clinique.',
       avert_titre: 'Avertissement',
@@ -53,7 +56,7 @@
         'TECAR est un outil d\'aide à la décision et d\'enseignement destiné à des médecins réanimateurs et anesthésistes. Il ne remplace en aucun cas le jugement clinique, l\'examen du patient, ni les protocoles de votre établissement.',
         'Chaque recommandation affichée cite sa source, son niveau de preuve et sa date de révision. Les recommandations évoluent : vérifiez la version en vigueur avant toute décision.',
         'Aucune donnée patient n\'est transmise ni enregistrée : les calculs sont effectués localement sur votre appareil et effacés à la fermeture de l\'écran.',
-        'Version de développement : à ce stade, aucun contenu clinique n\'a été validé.'
+        'Version de développement : seul le contenu validé par le validateur scientifique est affiché ; les modules non encore validés sont signalés « En préparation ».'
       ],
       avert_case: 'J\'ai lu et compris cet avertissement.',
       avert_accepter: 'Accéder à l\'application',
@@ -101,6 +104,9 @@
       erreur_manquante: 'Missing value',
       erreur_hors_plage: 'Outside valid range',
       erreur_resultat: 'Result cannot be computed',
+      erreur_non_entier: 'Whole number expected',
+      valeurs_entieres: 'whole numbers',
+      arithmetique: 'Arithmetic conversion, no clinical source or interpretation',
       aucune_interpretation: 'No interpretation defined for this value.',
       pied_avertissement: 'Decision-support and teaching tool. Does not replace clinical judgement.',
       avert_titre: 'Disclaimer',
@@ -108,7 +114,7 @@
         'TECAR is a decision-support and teaching tool intended for intensivists and anaesthesiologists. It never replaces clinical judgement, bedside assessment or your institution\'s protocols.',
         'Every recommendation shows its source, level of evidence and review date. Guidelines change: check the current version before any decision.',
         'No patient data are transmitted or stored: calculations run locally on your device and are cleared when the screen is closed.',
-        'Development version: no clinical content has been validated yet.'
+        'Development version: only content validated by the scientific reviewer is shown; modules not yet validated are marked “In preparation”.'
       ],
       avert_case: 'I have read and understood this disclaimer.',
       avert_accepter: 'Enter the application',

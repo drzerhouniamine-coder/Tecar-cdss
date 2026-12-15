@@ -1,11 +1,11 @@
 {
-  "app_version": "0.0.1",
-  "date": "2026-12-14",
+  "app_version": "0.1.0",
+  "date": "2026-12-15",
   "validateur": "Pr Zerhouni Amine",
   "modules": [
     { "id": "demo", "numero": "0", "demo": true, "statut": "actif", "dossier": "demo",
       "titre_fr": "Exemple — contenu non clinique", "titre_en": "Example — non-clinical content" },
-    { "id": "socle", "numero": 1, "statut": "en_preparation", "dossier": "socle",
+    { "id": "socle", "numero": 1, "statut": "actif", "dossier": "socle",
       "titre_fr": "Socle commun", "titre_en": "Common core" },
     { "id": "ecmo-vv", "numero": 2, "statut": "en_preparation", "dossier": "ecmo-vv",
       "titre_fr": "ECMO veino-veineuse", "titre_en": "Veno-venous ECMO" },

@@ -25,7 +25,8 @@
           "libelle_en": { "type": "string" },
           "unite": { "type": "string", "minLength": 1 },
           "min": { "type": "number" },
-          "max": { "type": "number" }
+          "max": { "type": "number" },
+          "entier": { "type": "boolean", "description": "true : seules les valeurs entières sont acceptées (ex. items d'un score)" }
         }
       }
     },
@@ -40,7 +41,8 @@
         "decimales": { "type": "integer" }
       }
     },
-    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "element.schema.json#/$defs/source" } },
+    "arithmetique": { "type": "boolean", "description": "true : conversion purement arithmétique, sans source clinique ni plage d'interprétation (validée comme telle). Seul cas où sources peut être vide." },
+    "sources": { "type": "array", "items": { "$ref": "element.schema.json#/$defs/source" } },
     "grade": { "enum": ["eleve", "modere", "faible", "tres_faible", "non_grade"] },
     "type": { "enum": ["recommandation_formelle", "avis_experts", "pratique_courante"] },
     "statut": { "enum": ["brouillon", "VALIDÉ", "DÉMO"] },

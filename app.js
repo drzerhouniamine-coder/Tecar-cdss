@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var T = window.TECAR, R = T.rendu, t = T.i18n.t;
-  var VERSION_AVERT = '1';
+  var VERSION_AVERT = '2'; /* incrémenté : texte de l'avertissement modifié (v0.1.0) */
   var etat = { index: null, refs: [], modules: {}, chemin: [] };
   var ecran = document.getElementById('ecran');
 

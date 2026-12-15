@@ -1,0 +1,9 @@
+{
+  "id": "socle-1a-piege",
+  "categorie": "piege",
+  "module": "socle",
+  "description_fr": "Cas simulé : l'utilisateur hésite pour l'item « autre cause » et saisit 0,5 (score 2 + 1 + 0 + 0,5 = 3,5). Sans contrôle, le total affiché arrondi (4 = intermédiaire) contredirait la catégorie calculée sur 3,5 (faible). Attendu : calcul refusé, item « autre cause » non entier.",
+  "calculateur": "score-4t",
+  "valeurs": { "t": 2, "d": 1, "th": 0, "a": 0.5 },
+  "attendu": { "erreurs": ["a:non_entier"] }
+}

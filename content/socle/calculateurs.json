@@ -1,0 +1,219 @@
+{
+  "schema": "../schemas/calculateur.schema.json",
+  "module": "socle",
+  "version": "0.1.0",
+  "calculateurs": [
+    {
+      "id": "score-4t",
+      "titre_fr": "Score 4T (probabilité clinique de TIH)",
+      "titre_en": "4Ts score (clinical probability of HIT)",
+      "formule": "t + d + th + a",
+      "formule_affichee_fr": "Score 4T = Thrombopénie + Délai + Thrombose + Autre cause (chaque item : 0, 1 ou 2 points)",
+      "entrees": [
+        {
+          "id": "t",
+          "libelle_fr": "Thrombopénie — 2 : chute > 50 % et nadir ≥ 20 G/L ; 1 : chute de 30–50 % ou nadir de 10–19 G/L ; 0 : chute < 30 % ou nadir < 10 G/L",
+          "unite": "points",
+          "min": 0,
+          "max": 2,
+          "entier": true
+        },
+        {
+          "id": "d",
+          "libelle_fr": "Délai — 2 : J5–J10, ou ≤ J1 si héparine dans les 30 j ; 1 : compatible mais incertain, > J10, ou ≤ J1 si héparine il y a 30–100 j ; 0 : < J4 sans exposition récente",
+          "unite": "points",
+          "min": 0,
+          "max": 2,
+          "entier": true
+        },
+        {
+          "id": "th",
+          "libelle_fr": "Thrombose — 2 : nouvelle thrombose prouvée, nécrose cutanée, réaction systémique après bolus IV ; 1 : thrombose progressive, récidivante ou suspectée, lésions cutanées non nécrotiques ; 0 : aucune",
+          "unite": "points",
+          "min": 0,
+          "max": 2,
+          "entier": true
+        },
+        {
+          "id": "a",
+          "libelle_fr": "Autre cause de thrombopénie — 2 : aucune ; 1 : possible ; 0 : certaine",
+          "unite": "points",
+          "min": 0,
+          "max": 2,
+          "entier": true
+        }
+      ],
+      "sortie": {
+        "libelle_fr": "Score 4T",
+        "unite": "points",
+        "decimales": 0
+      },
+      "sources": [
+        {
+          "ref_id": "LO-4T-2006",
+          "section": "Score 4T : items et catégories",
+          "niveau_natif": "Score publié, non gradé"
+        },
+        {
+          "ref_id": "ASH-TIH-2018",
+          "section": "Recommandation 2.1 (usage du score 4T)",
+          "niveau_natif": "ASH : recommandation forte, certitude modérée"
+        }
+      ],
+      "grade": "modere",
+      "type": "recommandation_formelle",
+      "interpretation": [
+        {
+          "id": "4t-faible",
+          "min": 0,
+          "max": 4,
+          "type": "recommandation_formelle",
+          "texte_fr": "Probabilité clinique de TIH faible (score 0–3). Conduite associée : fiche 1a-19 (TIH › Score 4T faible).",
+          "sources": [
+            {
+              "ref_id": "LO-4T-2006",
+              "section": "Score 4T : catégories de probabilité",
+              "niveau_natif": "Score publié, non gradé"
+            },
+            {
+              "ref_id": "ASH-TIH-2018",
+              "section": "Recommandation 2.1 (usage du score 4T)",
+              "niveau_natif": "ASH : recommandation forte, certitude modérée"
+            }
+          ],
+          "grade": "modere",
+          "statut": "VALIDÉ",
+          "valide_par": "Pr Zerhouni Amine",
+          "date_validation": "2026-12-15",
+          "date_revision": "2026-12-15"
+        },
+        {
+          "id": "4t-intermediaire",
+          "min": 4,
+          "max": 6,
+          "type": "recommandation_formelle",
+          "texte_fr": "Probabilité clinique de TIH intermédiaire (score 4–5). Conduite associée : fiches 1a-20 et 1a-21 (TIH › Score 4T intermédiaire ou élevé).",
+          "sources": [
+            {
+              "ref_id": "LO-4T-2006",
+              "section": "Score 4T : catégories de probabilité",
+              "niveau_natif": "Score publié, non gradé"
+            },
+            {
+              "ref_id": "ASH-TIH-2018",
+              "section": "Recommandation 2.1 (usage du score 4T)",
+              "niveau_natif": "ASH : recommandation forte, certitude modérée"
+            }
+          ],
+          "grade": "modere",
+          "statut": "VALIDÉ",
+          "valide_par": "Pr Zerhouni Amine",
+          "date_validation": "2026-12-15",
+          "date_revision": "2026-12-15"
+        },
+        {
+          "id": "4t-eleve",
+          "min": 6,
+          "max": null,
+          "type": "recommandation_formelle",
+          "texte_fr": "Probabilité clinique de TIH élevée (score 6–8). Conduite associée : fiches 1a-20 et 1a-21 (TIH › Score 4T intermédiaire ou élevé).",
+          "sources": [
+            {
+              "ref_id": "LO-4T-2006",
+              "section": "Score 4T : catégories de probabilité",
+              "niveau_natif": "Score publié, non gradé"
+            },
+            {
+              "ref_id": "ASH-TIH-2018",
+              "section": "Recommandation 2.1 (usage du score 4T)",
+              "niveau_natif": "ASH : recommandation forte, certitude modérée"
+            }
+          ],
+          "grade": "modere",
+          "statut": "VALIDÉ",
+          "valide_par": "Pr Zerhouni Amine",
+          "date_validation": "2026-12-15",
+          "date_revision": "2026-12-15"
+        }
+      ],
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "hnf-ui-kg-h",
+      "titre_fr": "HNF : conversion UI/h → UI/kg/h",
+      "titre_en": "UFH: IU/h → IU/kg/h conversion",
+      "arithmetique": true,
+      "formule": "debit / poids",
+      "formule_affichee_fr": "UI/kg/h = (UI/h) ÷ poids (kg)",
+      "entrees": [
+        {
+          "id": "debit",
+          "libelle_fr": "Débit d'HNF",
+          "unite": "UI/h",
+          "min": 0,
+          "max": 100000
+        },
+        {
+          "id": "poids",
+          "libelle_fr": "Poids",
+          "unite": "kg",
+          "min": 20,
+          "max": 350
+        }
+      ],
+      "sortie": {
+        "libelle_fr": "Débit d'HNF rapporté au poids",
+        "unite": "UI/kg/h",
+        "decimales": 1
+      },
+      "sources": [],
+      "grade": "non_grade",
+      "type": "pratique_courante",
+      "interpretation": [],
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "hnf-ml-h",
+      "titre_fr": "HNF : conversion UI/h → mL/h",
+      "titre_en": "UFH: IU/h → mL/h conversion",
+      "arithmetique": true,
+      "formule": "debit / concentration",
+      "formule_affichee_fr": "mL/h = (UI/h) ÷ concentration (UI/mL)",
+      "entrees": [
+        {
+          "id": "debit",
+          "libelle_fr": "Débit d'HNF",
+          "unite": "UI/h",
+          "min": 0,
+          "max": 100000
+        },
+        {
+          "id": "concentration",
+          "libelle_fr": "Concentration de la seringue",
+          "unite": "UI/mL",
+          "min": 1,
+          "max": 5000
+        }
+      ],
+      "sortie": {
+        "libelle_fr": "Débit de la seringue",
+        "unite": "mL/h",
+        "decimales": 1
+      },
+      "sources": [],
+      "grade": "non_grade",
+      "type": "pratique_courante",
+      "interpretation": [],
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    }
+  ]
+}

@@ -43,3 +43,10 @@ test('plages de validité et interprétation (min inclus, max exclu)', () => {
   assert.equal(C.calculer(calc, { a: 1, b: 3 }).valeur, 0.3);
   assert.equal(C.calculer(calc, { a: 1, b: 0 }).ok, false);
 });
+
+test('entrée déclarée « entier » : refuse une valeur décimale', () => {
+  const c = { formule: 'a + b', entrees: [{ id: 'a', unite: 'pt', min: 0, max: 2, entier: true }, { id: 'b', unite: 'pt', min: 0, max: 2 }],
+    sortie: { unite: 'pt', decimales: 0 }, interpretation: [] };
+  assert.deepEqual(C.calculer(c, { a: 1.5, b: 1 }).erreurs, [{ id: 'a', code: 'non_entier' }]);
+  assert.equal(C.calculer(c, { a: 1, b: 1.5 }).ok, true);
+});

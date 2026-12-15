@@ -139,13 +139,15 @@
     throw ErreurFormule('Opérateur inconnu');
   }
 
-  /* Contrôle des entrées : retourne { ok, erreurs:[{id, code, min, max}] } */
+  /* Contrôle des entrées : retourne { ok, erreurs:[{id, code, min, max}] }.
+     code : manquante | hors_plage | non_entier (entrée déclarée « entier »). */
   function verifierEntrees(calc, vals) {
     var erreurs = [];
     calc.entrees.forEach(function (e) {
       var x = vals[e.id];
       if (typeof x !== 'number' || !isFinite(x)) erreurs.push({ id: e.id, code: 'manquante' });
       else if (x < e.min || x > e.max) erreurs.push({ id: e.id, code: 'hors_plage', min: e.min, max: e.max, unite: e.unite });
+      else if (e.entier && Math.floor(x) !== x) erreurs.push({ id: e.id, code: 'non_entier' });
     });
     return { ok: erreurs.length === 0, erreurs: erreurs };
   }

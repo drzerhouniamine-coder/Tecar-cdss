@@ -1,0 +1,9 @@
+{
+  "id": "socle-1a-limite",
+  "categorie": "limite",
+  "module": "socle",
+  "description_fr": "Cas simulé : ECMO VA, J6 sous HNF, choc septique associé. Chute de 40 % : 1 ; délai J6 : 2 ; pas de thrombose : 0 ; sepsis = autre cause possible : 1. Score 4T = 4, exactement à la borne basse de la catégorie intermédiaire (borne incluse) → intermédiaire, pas faible.",
+  "calculateur": "score-4t",
+  "valeurs": { "t": 1, "d": 2, "th": 0, "a": 1 },
+  "attendu": { "valeur": 4, "plage_id": "4t-intermediaire" }
+}

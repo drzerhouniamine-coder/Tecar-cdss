@@ -193,12 +193,12 @@
       afficher(T.calcul.calculer(calc, vals));
     } });
     calc.entrees.forEach(function (e) {
-      var inp = h('input', { type: 'text', inputmode: 'decimal', id: 'in-' + e.id, name: e.id, 'aria-describedby': 'pl-' + e.id });
+      var inp = h('input', { type: 'text', inputmode: e.entier ? 'numeric' : 'decimal', id: 'in-' + e.id, name: e.id, 'aria-describedby': 'pl-' + e.id });
       champs[e.id] = inp;
       form.appendChild(h('div', { class: 'champ' }, [
         h('label', { for: 'in-' + e.id }, [T.i18n.champ(e, 'libelle').texte, h('span', { class: 'unite', text: ' (' + e.unite + ')' })]),
         inp,
-        h('small', { id: 'pl-' + e.id, text: t('plage_validite') + ' : ' + e.min + ' – ' + e.max + ' ' + e.unite })
+        h('small', { id: 'pl-' + e.id, text: t('plage_validite') + ' : ' + e.min + ' – ' + e.max + ' ' + e.unite + (e.entier ? ' (' + t('valeurs_entieres') + ')' : '') })
       ]));
     });
     form.appendChild(h('button', { type: 'submit', class: 'btn btn-principal btn-large', text: t('calculer') }));
@@ -210,21 +210,24 @@
           var lib = e ? T.i18n.champ(e, 'libelle').texte + ' : ' : '';
           if (er.code === 'hors_plage') return h('li', { text: lib + t('erreur_hors_plage') + ' (' + er.min + ' – ' + er.max + ' ' + er.unite + ')' });
           if (er.code === 'manquante') return h('li', { text: lib + t('erreur_manquante') });
+          if (er.code === 'non_entier') return h('li', { text: lib + t('erreur_non_entier') });
           return h('li', { text: t('erreur_resultat') });
         })));
         return;
       }
-      sortie.replaceChildren(
-        h('p', { class: 'calc-valeur' }, [t('resultat') + ' : ', h('strong', { text: String(r.valeur) }), ' ' + (calc.sortie.unite || '')]),
-        r.plage ? blocElement(r.plage, mod, refs) : h('p', { text: t('aucune_interpretation') })
-      );
+      var blocs = [h('p', { class: 'calc-valeur' }, [t('resultat') + ' : ', h('strong', { text: String(r.valeur) }), ' ' + (calc.sortie.unite || '')])];
+      if (r.plage) blocs.push(blocElement(r.plage, mod, refs));
+      else if (!calc.arithmetique) blocs.push(h('p', { text: t('aucune_interpretation') }));
+      sortie.replaceChildren.apply(sortie, blocs);
     }
 
     racine.replaceChildren(h('main', null, [
       bandeauDemo(mod),
       h('h1', { text: T.i18n.champ(calc, 'titre').texte }),
       h('div', { class: 'formule' }, [h('strong', { text: t('formule') + ' : ' }), h('code', { text: T.i18n.champ(calc, 'formule_affichee').texte || calc.formule })]),
-      badges(calc, refs),
+      calc.arithmetique ? null : badges(calc, refs),
+      calc.arithmetique ? h('p', { class: 'aide', text: t('arithmetique') }) : null,
+      calc.valide_par ? h('p', { class: 'revision', text: t('revise_le') + ' ' + dateFr(calc.date_revision) + ' · ' + t('valide_par') + ' ' + calc.valide_par }) : null,
       form,
       sortie
     ]));

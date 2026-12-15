@@ -1,5 +1,81 @@
 {
   "schema": "schemas/reference.schema.json",
-  "version": "0.0.1",
-  "references": []
+  "version": "0.1.0",
+  "references": [
+    {
+      "ref_id": "ELSO-ANTICOAG-2021",
+      "societe": "Extracorporeal Life Support Organization",
+      "sigle": "ELSO",
+      "titre": "2021 ELSO Adult and Pediatric Anticoagulation Guidelines",
+      "annee": 2021,
+      "version": "2021 (publiée en 2022)",
+      "revue": "ASAIO J",
+      "doi": "10.1097/MAT.0000000000001652",
+      "pmid": "35080509",
+      "url": "https://doi.org/10.1097/MAT.0000000000001652",
+      "date_publication": "2022-03-01",
+      "date_verification": "2026-12-15",
+      "vancouver": "McMichael ABV, Ryerson LM, Ratano D, Fan E, Faraoni D, Annich GM. 2021 ELSO Adult and Pediatric Anticoagulation Guidelines. ASAIO J. 2022;68(3):303-10."
+    },
+    {
+      "ref_id": "ISTH-ECMO-2023",
+      "societe": "International Society on Thrombosis and Haemostasis — Scientific and Standardization Committees",
+      "sigle": "ISTH",
+      "titre": "Anticoagulation in adult patients supported with extracorporeal membrane oxygenation: guidance from the Scientific and Standardization Committees on Perioperative and Critical Care Haemostasis and Thrombosis of the ISTH",
+      "annee": 2023,
+      "version": "2023 (corrigendum 2025, J Thromb Haemost 2025;23(5):1739)",
+      "revue": "J Thromb Haemost",
+      "doi": "10.1016/j.jtha.2022.11.014",
+      "pmid": "36700496",
+      "url": "https://doi.org/10.1016/j.jtha.2022.11.014",
+      "date_publication": "2022-12-22",
+      "date_verification": "2026-12-15",
+      "vancouver": "Helms J, Frere C, Thiele T, Tanaka KA, Neal MD, Steiner ME, et al. Anticoagulation in adult patients supported with extracorporeal membrane oxygenation: guidance from the Scientific and Standardization Committees on Perioperative and Critical Care Haemostasis and Thrombosis of the International Society on Thrombosis and Haemostasis. J Thromb Haemost. 2023;21(2):373-96."
+    },
+    {
+      "ref_id": "ASH-TIH-2018",
+      "societe": "American Society of Hematology",
+      "sigle": "ASH",
+      "titre": "American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia",
+      "annee": 2018,
+      "version": "2018",
+      "revue": "Blood Adv",
+      "doi": "10.1182/bloodadvances.2018024489",
+      "pmid": "30482768",
+      "url": "https://doi.org/10.1182/bloodadvances.2018024489",
+      "date_publication": "2018-11-27",
+      "date_verification": "2026-12-15",
+      "vancouver": "Cuker A, Arepally GM, Chong BH, Cines DB, Greinacher A, Gruel Y, et al. American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. Blood Adv. 2018;2(22):3360-92."
+    },
+    {
+      "ref_id": "LO-4T-2006",
+      "societe": "Lo et al. (étude de validation du score 4T)",
+      "sigle": "Lo",
+      "titre": "Evaluation of pretest clinical score (4 T's) for the diagnosis of heparin-induced thrombocytopenia in two clinical settings",
+      "annee": 2006,
+      "version": "Publication originale",
+      "revue": "J Thromb Haemost",
+      "doi": "10.1111/j.1538-7836.2006.01787.x",
+      "pmid": "16634744",
+      "url": "https://doi.org/10.1111/j.1538-7836.2006.01787.x",
+      "date_publication": "2006-04-01",
+      "date_verification": "2026-12-15",
+      "vancouver": "Lo GK, Juhl D, Warkentin TE, Sigouin CS, Eichler P, Greinacher A. Evaluation of pretest clinical score (4 T's) for the diagnosis of heparin-induced thrombocytopenia in two clinical settings. J Thromb Haemost. 2006;4(4):759-65."
+    },
+    {
+      "ref_id": "RATE-2026",
+      "societe": "Dutch ECLS Study Group (essai RATE)",
+      "sigle": "RATE",
+      "titre": "Standard-dose unfractionated heparin versus low-dose unfractionated heparin and low-molecular-weight heparin in extracorporeal life support (RATE): an open-label, randomised, non-inferiority trial",
+      "annee": 2026,
+      "version": "Essai randomisé (publication originale)",
+      "revue": "Lancet",
+      "doi": "10.1016/S0140-6736(26)00851-2",
+      "pmid": "42413523",
+      "url": "https://doi.org/10.1016/S0140-6736(26)00851-2",
+      "date_publication": "2026-07-07",
+      "date_verification": "2026-12-15",
+      "vancouver": "van Minnen O, Oude Lansink-Hartgring A, van Amstel RBE, van den Bogaard B, Bunge JJH, Delnoij TSR, et al. Standard-dose unfractionated heparin versus low-dose unfractionated heparin and low-molecular-weight heparin in extracorporeal life support (RATE): an open-label, randomised, non-inferiority trial. Lancet. 2026;408(10552):357-66."
+    }
+  ]
 }

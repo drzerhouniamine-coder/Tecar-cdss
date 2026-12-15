@@ -2,6 +2,29 @@
 
 Format : version · date · changements · validateur. Une version par module validé.
 
+## v0.1.0 — 2026-12-15 — Module 1, sous-module 1a : anticoagulation sous ECMO
+
+**Validateur :** Pr Zerhouni Amine (validation écrite « Validé » du tableau étape B, 15/12/2026)
+
+- Contenu clinique (transcription fidèle du tableau validé, sans ajout) : `content/socle/noeuds.json`,
+  25 éléments 1a-01 à 1a-25, tous `VALIDÉ` (valide_par « Pr Zerhouni Amine », date 2026-12-15).
+  - A. Choix de l'agent (1a-01 à 1a-06) ; B. Suivi et cibles (1a-07 à 1a-16) ; C. TIH (1a-17 à 1a-25).
+  - Désaccords affichés côte à côte : cibles de l'HNF ISTH / ELSO (1a-08) avec l'essai RATE 2026 en
+    « donnée récente », non intégré aux recommandations ; antithrombine ISTH / ELSO (1a-15).
+  - Aucune dose d'ITD ni bolus d'HNF affiché (1a-05).
+- Arbre de navigation par thème (agent, suivi, TIH) : un écran = une ligne validée ; aucune logique
+  clinique ajoutée.
+- Calculateurs (`content/socle/calculateurs.json`) : score 4T (Lo 2006 ; usage recommandé par ASH 2018,
+  2.1), catégories 0–3 / 4–5 / 6–8 renvoyant aux fiches 1a-19, 1a-20, 1a-21 ; conversions d'HNF
+  UI/h → UI/kg/h et UI/h → mL/h, purement arithmétiques, sans interprétation.
+- Références (`content/references.json`, métadonnées PubMed vérifiées le 15/12/2026) : ELSO 2021,
+  ISTH 2023 (corrigendum 2025), ASH 2018, Lo 2006, RATE 2026.
+- Moteur : entrées « entier » (refus d'une saisie décimale dans un item de score) ; calculateurs
+  « arithmétique » (seule exception admise à la règle « aucune donnée sans source », sans plage
+  d'interprétation, contrôlée par `scripts/verifier.js`).
+- Avertissement de premier lancement mis à jour (réaffiché une fois).
+- Étape D : `tests/socle/` — 3 cas (typique, limite, piège) + 3 cas complémentaires : 6/6 conformes.
+
 ## v0.0.1 — 2026-12-14 — Squelette technique (Module 0)
 
 **Validateur :** Pr Zerhouni Amine (validation du cadrage et de l'architecture, Module 0, 14/12/2026)
