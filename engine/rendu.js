@@ -91,6 +91,17 @@
     ]);
   }
 
+  /* Documents externes cités sans être reproduits (lien sortant). */
+  function blocLiens(liens) {
+    if (!liens || !liens.length) return null;
+    return h('section', { class: 'liens-externes' }, [
+      h('h3', { text: t('liens_externes') }),
+      h('ul', null, liens.map(function (l) {
+        return h('li', null, [h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer', class: 'lien-source' }, T.i18n.champ(l, 'libelle').texte + ' ↗')]);
+      }))
+    ]);
+  }
+
   /* --- Écran : élément de contenu (recommandation) --- */
   function blocElement(el, mod, refs) {
     if (!T.arbre.estAffichable(el, mod)) {
@@ -105,6 +116,7 @@
       texte(el, 'justification', 'p', 'reco-justif'),
       badges(el, refs),
       blocDesaccord(el.desaccord, refs),
+      blocLiens(el.liens),
       h('details', { class: 'sources' }, [h('summary', { text: t('sources') }), srcs]),
       h('p', { class: 'revision' }, [
         t('revise_le') + ' ' + dateFr(el.date_revision),

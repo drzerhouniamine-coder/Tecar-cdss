@@ -1,10 +1,10 @@
 {
   "schema": "../schemas/module.schema.json",
   "module": "socle",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "titre_fr": "Socle commun",
   "titre_en": "Common core",
-  "description_fr": "Sous-modules validés le 15/12/2026 par Pr Zerhouni Amine : 1a Anticoagulation sous ECMO (ELSO 2021, ISTH 2023, ASH 2018, Lo 2006 ; essai RATE 2026 en donnée récente ; aucune dose d'ITD ni bolus d'HNF) ; 1b Transfusion (ESICM 2020 et 2021, ELSO 2021 et 2024 ; volumes et doses de produits non affichés) ; 1c Complications (ELSO Circuits 2022, VA 2021, Neuro 2024, SAVECMO 2026 ; consensus non gradés) ; 1d Sevrage, cadre générique (ELSO Circuits 2022, VV 2021, VA 2021). Adulte. Sous-module 1e en préparation.",
+  "description_fr": "Sous-modules validés le 15/12/2026 par Pr Zerhouni Amine : 1a Anticoagulation sous ECMO (ELSO 2021, ISTH 2023, ASH 2018, Lo 2006 ; essai RATE 2026 en donnée récente ; aucune dose d'ITD ni bolus d'HNF) ; 1b Transfusion (ESICM 2020 et 2021, ELSO 2021 et 2024 ; volumes et doses de produits non affichés) ; 1c Complications (ELSO Circuits 2022, VA 2021, Neuro 2024, SAVECMO 2026 ; consensus non gradés) ; 1d Sevrage, cadre générique (ELSO Circuits 2022, VV 2021, VA 2021) ; 1e Transport et mobilisation (ELSO Transport 2022, ELSO Mobilisation 2024). Adulte.",
   "libelle_demarrer_fr": "▶ Parcourir le socle commun",
   "libelle_demarrer_en": "▶ Browse the common core",
   "racine": "q-socle",
@@ -14,7 +14,7 @@
       "type": "question",
       "titre_fr": "Socle commun",
       "question_fr": "Socle commun : quel sous-module ?",
-      "aide_fr": "Sous-modules validés. Transport et mobilisation (1e) en préparation.",
+      "aide_fr": "Module 1 complet : sous-modules 1a à 1e validés.",
       "options": [
         {
           "id": "1a",
@@ -35,6 +35,11 @@
           "id": "1d",
           "libelle_fr": "1d Sevrage (cadre générique)",
           "suivant": "q-1d"
+        },
+        {
+          "id": "1e",
+          "libelle_fr": "1e Transport et mobilisation",
+          "suivant": "q-1e"
         }
       ]
     },
@@ -917,6 +922,207 @@
       "type": "resultat",
       "titre_fr": "1d-07 · Après la décanulation",
       "element_id": "1d-07"
+    },
+    {
+      "id": "q-1e",
+      "type": "question",
+      "titre_fr": "1e Transport et mobilisation",
+      "question_fr": "Transport ou mobilisation ?",
+      "options": [
+        {
+          "id": "transport",
+          "libelle_fr": "Transport sous ECMO",
+          "suivant": "q-1e-transport"
+        },
+        {
+          "id": "mobilisation",
+          "libelle_fr": "Mobilisation précoce",
+          "suivant": "q-1e-mobilisation"
+        }
+      ]
+    },
+    {
+      "id": "q-1e-transport",
+      "type": "question",
+      "titre_fr": "Transport",
+      "question_fr": "Transport sous ECMO : quelle question ?",
+      "aide_fr": "Check-list ELSO « Mobile ECMO » et formulaire d'admission : liens externes dans la fiche 1e-06, non reproduits.",
+      "options": [
+        {
+          "id": "types",
+          "libelle_fr": "Types de transport",
+          "suivant": "r-1e-01"
+        },
+        {
+          "id": "equipe",
+          "libelle_fr": "Équipe minimale",
+          "suivant": "r-1e-02"
+        },
+        {
+          "id": "materiel",
+          "libelle_fr": "Matériel",
+          "suivant": "r-1e-03"
+        },
+        {
+          "id": "arrimage",
+          "libelle_fr": "Arrimage et position du circuit",
+          "suivant": "r-1e-04"
+        },
+        {
+          "id": "energie",
+          "libelle_fr": "Énergie et gaz",
+          "suivant": "r-1e-05"
+        },
+        {
+          "id": "depart",
+          "libelle_fr": "Avant le départ (check-list)",
+          "suivant": "r-1e-06"
+        },
+        {
+          "id": "aerien",
+          "libelle_fr": "Transport aérien",
+          "suivant": "r-1e-07"
+        },
+        {
+          "id": "arrivee",
+          "libelle_fr": "Arrivée et suivi",
+          "suivant": "r-1e-08"
+        }
+      ]
+    },
+    {
+      "id": "q-1e-mobilisation",
+      "type": "question",
+      "titre_fr": "Mobilisation",
+      "question_fr": "Mobilisation précoce sous ECMO : quelle question ?",
+      "aide_fr": "Aucune contre-indication chiffrée n'est affichée.",
+      "options": [
+        {
+          "id": "faisabilite",
+          "libelle_fr": "Faisabilité et niveau de preuve",
+          "suivant": "r-1e-09"
+        },
+        {
+          "id": "avant-seance",
+          "libelle_fr": "Avant chaque séance",
+          "suivant": "r-1e-10"
+        },
+        {
+          "id": "canules",
+          "libelle_fr": "Précautions selon la canule",
+          "suivant": "r-1e-11"
+        },
+        {
+          "id": "stades",
+          "libelle_fr": "Protocole par stades",
+          "suivant": "r-1e-12"
+        },
+        {
+          "id": "arret",
+          "libelle_fr": "Critères d'arrêt de séance",
+          "suivant": "r-1e-13"
+        },
+        {
+          "id": "checklist",
+          "libelle_fr": "Check-list de séance",
+          "suivant": "r-1e-14"
+        },
+        {
+          "id": "complications",
+          "libelle_fr": "Complications",
+          "suivant": "r-1e-15"
+        }
+      ]
+    },
+    {
+      "id": "r-1e-01",
+      "type": "resultat",
+      "titre_fr": "1e-01 · Types de transport",
+      "element_id": "1e-01"
+    },
+    {
+      "id": "r-1e-02",
+      "type": "resultat",
+      "titre_fr": "1e-02 · Équipe minimale",
+      "element_id": "1e-02"
+    },
+    {
+      "id": "r-1e-03",
+      "type": "resultat",
+      "titre_fr": "1e-03 · Matériel",
+      "element_id": "1e-03"
+    },
+    {
+      "id": "r-1e-04",
+      "type": "resultat",
+      "titre_fr": "1e-04 · Arrimage",
+      "element_id": "1e-04"
+    },
+    {
+      "id": "r-1e-05",
+      "type": "resultat",
+      "titre_fr": "1e-05 · Énergie et gaz",
+      "element_id": "1e-05"
+    },
+    {
+      "id": "r-1e-06",
+      "type": "resultat",
+      "titre_fr": "1e-06 · Avant le départ",
+      "element_id": "1e-06"
+    },
+    {
+      "id": "r-1e-07",
+      "type": "resultat",
+      "titre_fr": "1e-07 · Transport aérien",
+      "element_id": "1e-07"
+    },
+    {
+      "id": "r-1e-08",
+      "type": "resultat",
+      "titre_fr": "1e-08 · Arrivée et suivi",
+      "element_id": "1e-08"
+    },
+    {
+      "id": "r-1e-09",
+      "type": "resultat",
+      "titre_fr": "1e-09 · Mobilisation : faisabilité",
+      "element_id": "1e-09"
+    },
+    {
+      "id": "r-1e-10",
+      "type": "resultat",
+      "titre_fr": "1e-10 · Avant chaque séance",
+      "element_id": "1e-10"
+    },
+    {
+      "id": "r-1e-11",
+      "type": "resultat",
+      "titre_fr": "1e-11 · Précautions selon la canule",
+      "element_id": "1e-11"
+    },
+    {
+      "id": "r-1e-12",
+      "type": "resultat",
+      "titre_fr": "1e-12 · Protocole par stades",
+      "element_id": "1e-12"
+    },
+    {
+      "id": "r-1e-13",
+      "type": "resultat",
+      "titre_fr": "1e-13 · Critères d'arrêt",
+      "element_id": "1e-13"
+    },
+    {
+      "id": "r-1e-14",
+      "type": "resultat",
+      "titre_fr": "1e-14 · Check-list de séance",
+      "element_id": "1e-14"
+    },
+    {
+      "id": "r-1e-15",
+      "type": "resultat",
+      "titre_fr": "1e-15 · Complications de la mobilisation",
+      "element_id": "1e-15"
     }
   ],
   "elements": [
@@ -2269,6 +2475,271 @@
           "ref_id": "ELSO-VA-2021",
           "section": "Tableau 9",
           "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-01",
+      "type": "avis_experts",
+      "texte_fr": "Types : primaire (canulation sur site puis transfert), secondaire (patient déjà sous ECMO), tertiaire (A → équipe de B → centre C), intra-hospitalier (scanner, bloc, changement d'unité). Peu de preuves ; transport par équipes entraînées recommandé.",
+      "sources": [
+        {
+          "ref_id": "ELSO-TRANSPORT-2022",
+          "section": "Introduction ; §I",
+          "niveau_natif": "Avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-02",
+      "type": "avis_experts",
+      "texte_fr": "Équipe minimale : chef d'équipe ; opérateur de canulation (missions primaires) ; spécialiste ECMO ; équipe de transport médicalisé. Opérateurs expérimentés, à l'aise avec l'échographie (vasculaire et ETT).",
+      "sources": [
+        {
+          "ref_id": "ELSO-TRANSPORT-2022",
+          "section": "§III",
+          "niveau_natif": "Avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-03",
+      "type": "avis_experts",
+      "texte_fr": "Matériel : pompe centrifuge recommandée ; console, moteur de secours et/ou manivelle ; circuit et composants de rechange ; clamps ; biologie délocalisée (ACT, gaz du sang, Hb/Ht, électrolytes) ; ventilateur de transport ; moniteur avec EtCO2 et pression invasive ; échographe ; pousse-seringues.",
+      "sources": [
+        {
+          "ref_id": "ELSO-TRANSPORT-2022",
+          "section": "§II c, e",
+          "niveau_natif": "Avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-04",
+      "type": "avis_experts",
+      "texte_fr": "Arrimage : tout le matériel fixé (projectiles en décélération) ; canules solidement fixées ; tubulures aussi courtes que possible mais suffisantes pour le chargement ; tracer les lignes avant, pendant et après chaque mouvement ; oxygénateur et pompe au niveau du patient si possible (en dessous : fluctuations de débit ; au-dessus : risque d'entrée d'air et d'arrêt de pompe).",
+      "sources": [
+        {
+          "ref_id": "ELSO-TRANSPORT-2022",
+          "section": "§II f",
+          "niveau_natif": "Avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-05",
+      "type": "avis_experts",
+      "texte_fr": "Énergie et gaz : alimentation suffisante + secours (onduleur à envisager) ; réserve de gaz médicaux = 2 × le besoin prévu.",
+      "sources": [
+        {
+          "ref_id": "ELSO-TRANSPORT-2022",
+          "section": "§II g, h",
+          "niveau_natif": "Avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-06",
+      "type": "avis_experts",
+      "texte_fr": "Avant départ : stabiliser ; modifications de support progressives, pas brutales ; limiter les traitements non essentiels ; hémodynamique adaptée ; réserve de médicaments et de produits sanguins ; briefing d'équipe et check-list standardisée avant départ.",
+      "sources": [
+        {
+          "ref_id": "ELSO-TRANSPORT-2022",
+          "section": "§II a ; §IV c",
+          "niveau_natif": "Avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "liens": [
+        {
+          "libelle_fr": "Check-list ELSO « Mobile ECMO » (PDF, site ELSO)",
+          "url": "https://www.elso.org/Portals/0/Files/Mobile%20ECMO%20Checklist_FINAL.pdf"
+        },
+        {
+          "libelle_fr": "Formulaire d'admission clinique ELSO « Clinical Intake Form » (PDF, site ELSO)",
+          "url": "https://www.elso.org/Portals/0/Files/Clinical%20Intake%20Form_FINAL.pdf"
+        }
+      ],
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-07",
+      "type": "avis_experts",
+      "texte_fr": "Transport aérien : en altitude (basse pression barométrique), risque de dégazage de l'O2 du circuit par hyperoxygénation (rare en cabine pressurisée) ; effet sur le ballonnet de la sonde ; débit variable de l'oxygène liquide ; alarmes difficiles à entendre.",
+      "sources": [
+        {
+          "ref_id": "ELSO-TRANSPORT-2022",
+          "section": "§IV d4",
+          "niveau_natif": "Avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-08",
+      "type": "avis_experts",
+      "texte_fr": "Arrivée : transmission formelle à l'équipe receveuse ; débriefing ; suivi d'indicateurs (arrêt cardiaque, embolie gazeuse, hémorragie, respect des check-lists).",
+      "sources": [
+        {
+          "ref_id": "ELSO-TRANSPORT-2022",
+          "section": "§IV f ; §V",
+          "niveau_natif": "Avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-09",
+      "type": "avis_experts",
+      "texte_fr": "Mobilisation précoce faisable et apparemment sûre chez des patients sélectionnés, dans des centres expérimentés ; complications rapportées peu fréquentes ; preuve faible. Essai randomisé hors ECMO (ventilés) : pas de bénéfice et plus d'événements indésirables avec une mobilisation très précoce à dose élevée → doser prudemment.",
+      "sources": [
+        {
+          "ref_id": "ELSO-MOBILISATION-2024",
+          "section": "Introduction ; §4 g",
+          "niveau_natif": "Revue de la littérature et avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-10",
+      "type": "avis_experts",
+      "texte_fr": "Avant chaque séance : configuration, position des canules (imagerie, extrémité), débit, FdO2, balayage ; antécédents et fragilité ; hémodynamique avec plages acceptables définies à l'avance ; anticoagulation ; adaptation sédation et vasoactifs ; état neurocognitif (RASS, GCS, CAM-ICU). Augmenter le support ECMO ou ventilatoire si besoin.",
+      "sources": [
+        {
+          "ref_id": "ELSO-MOBILISATION-2024",
+          "section": "§1, §3",
+          "niveau_natif": "Revue de la littérature et avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-11",
+      "type": "avis_experts",
+      "texte_fr": "Canule fémorale : test en décubitus, flexion de hanche à 90°, en vérifiant position de canule, stabilité du débit et perfusion distale ; prudence chez l'obèse ; marquage cutané. Canule jugulaire : bandeau ou personne dédiée. Opérateur de canulation disponible. Canule de reperfusion distale : risque de plicature en position assise. Canule double lumière : risque accru de migration.",
+      "sources": [
+        {
+          "ref_id": "ELSO-MOBILISATION-2024",
+          "section": "§3 a, §4 e, §7 b",
+          "niveau_natif": "Revue de la littérature et avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-12",
+      "type": "avis_experts",
+      "texte_fr": "Protocole par stades : 0 passif au lit ; 1 assis actif ; 2 debout statique ; 3 debout dynamique ; 4 marche. Patient non coopérant : verticalisation (table ou lit de verticalisation). Progression au plus haut niveau toléré.",
+      "sources": [
+        {
+          "ref_id": "ELSO-MOBILISATION-2024",
+          "section": "Figure 1 ; §3 a(5)",
+          "niveau_natif": "Revue de la littérature et avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-13",
+      "type": "avis_experts",
+      "texte_fr": "Arrêt de séance : alarmes du circuit ; points d'ancrage ou site d'insertion non intacts ; saignement ou hématome ; plicature ou migration ; variation hémodynamique significative ; vertige ou présyncope, nausées, douleur thoracique, dyspnée > 7/10, douleur au site > 7/10, altération de la vigilance. Protocole d'arrêt déclenchable par tout membre de l'équipe. Seuils « > 7/10 » : suggestion ELSO (Figure 1), non validée.",
+      "sources": [
+        {
+          "ref_id": "ELSO-MOBILISATION-2024",
+          "section": "Figure 1 ; §9",
+          "niveau_natif": "Revue de la littérature et avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-14",
+      "type": "avis_experts",
+      "texte_fr": "Check-list : 4 clamps disponibles ; profondeur et fixation des canules ; paramètres console, batterie ; chariot d'urgence. Après la séance : rebrancher sur secteur et gaz mural, remettre débit, balayage et FdO2, réservoir d'O2 plein.",
+      "sources": [
+        {
+          "ref_id": "ELSO-MOBILISATION-2024",
+          "section": "Tableau 3",
+          "niveau_natif": "Revue de la littérature et avis d'experts ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1e-15",
+      "type": "avis_experts",
+      "texte_fr": "Complications majeures (urgence) : décanulation, fracture ou migration importante de canule, hémorragie sévère au site, plicature avec instabilité, panne de composant, arythmie significative, extubation, hypoxémie sévère, AVC, chute, arrêt cardiaque. Mineures : régressent à l'arrêt de la séance. Assistance circulatoire associée fémorale (BCPIA, pVAD) : risque élevé, données limitées.",
+      "sources": [
+        {
+          "ref_id": "ELSO-MOBILISATION-2024",
+          "section": "§6, §8",
+          "niveau_natif": "Revue de la littérature et avis d'experts ELSO, non gradé"
         }
       ],
       "grade": "non_grade",

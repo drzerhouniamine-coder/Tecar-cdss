@@ -1,0 +1,8 @@
+{
+  "id": "socle-1e-limite",
+  "categorie": "limite",
+  "module": "socle",
+  "description_fr": "Cas simulé : séance de marche sous ECMO VV, dyspnée cotée exactement 7/10. Le critère ELSO est « > 7/10 » (seuil strict) et porte la mention « suggestion ELSO (Figure 1), non validée » : la décision reste clinique. Attendu : fiche 1e-13.",
+  "reponses": ["1e", "mobilisation", "arret"],
+  "attendu": { "noeud": "r-1e-13", "element_id": "1e-13", "affichable": true }
+}

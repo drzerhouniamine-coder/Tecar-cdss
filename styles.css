@@ -105,3 +105,7 @@ h3 { font-size: 1rem; margin: .9em 0 .3em; }
 .case input { width: 26px; height: 26px; flex: none; }
 
 @media (prefers-reduced-motion: no-preference) { .btn, .carte-module { transition: transform .05s; } .btn:active, .carte-module:active { transform: scale(.99); } }
+
+/* Documents externes (liens sortants) : retour à la ligne sur petit écran */
+.liens-externes a { white-space: normal; overflow-wrap: anywhere; }
+.liens-externes ul { padding-left: 1.2em; }

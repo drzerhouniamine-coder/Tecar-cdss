@@ -1,0 +1,8 @@
+{
+  "id": "socle-1e-typique",
+  "categorie": "typique",
+  "module": "socle",
+  "description_fr": "Cas simulé : transfert secondaire interhospitalier d'un patient sous ECMO VV, préparation du départ → 1e Transport › Avant le départ → fiche 1e-06, avec les liens externes vers la check-list ELSO « Mobile ECMO » et le formulaire d'admission (non reproduits).",
+  "reponses": ["1e", "transport", "depart"],
+  "attendu": { "noeud": "r-1e-06", "element_id": "1e-06", "affichable": true }
+}

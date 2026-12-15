@@ -2,6 +2,22 @@
 
 Format : version · date · changements · validateur. Une version par module validé.
 
+## v1.0.0 — 2026-12-15 — Module 1 complet : sous-module 1e (transport et mobilisation)
+
+**Validateur :** Pr Zerhouni Amine (« Oui », validation du tableau 1e, 15/12/2026)
+
+- **1e Transport et mobilisation** : 15 éléments VALIDÉS (1e-01 à 1e-15), tous « avis d'experts »,
+  badge « non gradé ». Transport (ELSO 2022) : types, équipe, matériel, arrimage, énergie et gaz,
+  départ, transport aérien, arrivée. Mobilisation (ELSO 2024) : faisabilité, préparation,
+  précautions selon la canule, stades 0–4, critères d'arrêt, check-list, complications.
+- Aucune contre-indication chiffrée à la mobilisation. Seuils « > 7/10 » de 1e-13 marqués
+  « suggestion ELSO (Figure 1), non validée ».
+- Check-list ELSO « Mobile ECMO » et formulaire d'admission ELSO : liens externes seulement
+  (fiche 1e-06), non reproduits. Moteur : champ `liens` (documents externes) sur un élément.
+- Références ajoutées (PubMed, 15/12/2026) : ELSO Transport 2022, ELSO Mobilisation 2024.
+- Module 1 « Socle commun » complet (1a à 1e, 81 fiches VALIDÉES, 4 calculateurs).
+- Cas tests : 20/20 cas du socle conformes.
+
 ## v0.3.0 — 2026-12-15 — Module 1 : sous-modules 1c (complications) et 1d (sevrage), corrections 1b
 
 **Validateur :** Pr Zerhouni Amine (« Validé » 1c, « Oui » 1d et corrections 1b, 15/12/2026)

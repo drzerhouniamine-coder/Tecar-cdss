@@ -1,6 +1,6 @@
 {
   "schema": "schemas/reference.schema.json",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "references": [
     {
       "ref_id": "ELSO-ANTICOAG-2021",
@@ -211,6 +211,36 @@
       "date_publication": "2021-06-01",
       "date_verification": "2026-12-15",
       "vancouver": "Tonna JE, Abrams D, Brodie D, Greenwood JC, Rubio Mateo-Sidron JA, Usman A, et al. Management of Adult Patients Supported with Venovenous Extracorporeal Membrane Oxygenation (VV ECMO): Guideline from the Extracorporeal Life Support Organization (ELSO). ASAIO J. 2021;67(6):601-10."
+    },
+    {
+      "ref_id": "ELSO-TRANSPORT-2022",
+      "societe": "Extracorporeal Life Support Organization",
+      "sigle": "ELSO",
+      "titre": "Extracorporeal Life Support Organization Guideline for Transport and Retrieval of Adult and Pediatric Patients with ECMO Support",
+      "annee": 2022,
+      "version": "2022",
+      "revue": "ASAIO J",
+      "doi": "10.1097/MAT.0000000000001653",
+      "pmid": "35184084",
+      "url": "https://doi.org/10.1097/MAT.0000000000001653",
+      "date_publication": "2022-04-01",
+      "date_verification": "2026-12-15",
+      "vancouver": "Labib A, August E, Agerstrand C, Frenckner B, Laufenberg D, Lavandosky G, et al. Extracorporeal Life Support Organization Guideline for Transport and Retrieval of Adult and Pediatric Patients with ECMO Support. ASAIO J. 2022;68(4):447-55."
+    },
+    {
+      "ref_id": "ELSO-MOBILISATION-2024",
+      "societe": "Extracorporeal Life Support Organization",
+      "sigle": "ELSO",
+      "titre": "Extracorporeal Life Support Organization 2024 Guideline for Early Rehabilitation or Mobilization of Adult Patients on Extracorporeal Membrane Oxygenation",
+      "annee": 2024,
+      "version": "2024 (publiée en 2025)",
+      "revue": "ASAIO J",
+      "doi": "10.1097/MAT.0000000000002375",
+      "pmid": "39883803",
+      "url": "https://doi.org/10.1097/MAT.0000000000002375",
+      "date_publication": "2025-01-30",
+      "date_verification": "2026-12-15",
+      "vancouver": "Ramsey S, Shehatta AL, Ramanathan K, Shekar K, Brodie D, Diaz R, et al. Extracorporeal Life Support Organization 2024 Guideline for Early Rehabilitation or Mobilization of Adult Patients on Extracorporeal Membrane Oxygenation. ASAIO J. 2025;71(3):187-99."
     }
   ]
 }

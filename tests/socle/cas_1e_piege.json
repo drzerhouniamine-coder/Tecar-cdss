@@ -1,0 +1,8 @@
+{
+  "id": "socle-1e-piege",
+  "categorie": "piege",
+  "module": "socle",
+  "description_fr": "Cas simulé : l'utilisateur cherche une contre-indication chiffrée à la mobilisation (dose de noradrénaline, seuil de lactate). Aucune n'est sourcée. Attendu : fiche 1e-10 (plages hémodynamiques définies à l'avance par l'équipe), sans aucun seuil chiffré inventé.",
+  "reponses": ["1e", "mobilisation", "avant-seance"],
+  "attendu": { "noeud": "r-1e-10", "element_id": "1e-10", "affichable": true, "texte_exclut": ["µg/kg/min", "mmol/L", "mmHg"] }
+}

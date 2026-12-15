@@ -26,6 +26,20 @@
     "date_revision": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "min": { "type": ["number", "null"], "description": "Plage d'interprétation : borne basse incluse" },
     "max": { "type": ["number", "null"], "description": "Plage d'interprétation : borne haute exclue" },
+    "liens": {
+      "type": "array",
+      "description": "Documents externes cités sans être reproduits (ex. check-list d'une société savante)",
+      "items": {
+        "type": "object",
+        "required": ["libelle_fr", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "libelle_fr": { "type": "string", "minLength": 1 },
+          "libelle_en": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
     "note_interne": { "type": "string", "description": "Commentaire du validateur, non affiché" }
   },
   "$defs": {
