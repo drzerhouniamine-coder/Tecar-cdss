@@ -1,0 +1,9 @@
+{
+  "id": "socle-1c-typique",
+  "categorie": "typique",
+  "module": "socle",
+  "description_fr": "Cas simulé : contrôle quotidien de l'oxygénateur. Débit 4 L/min, Hb 10 g/dL, SO2 pré 70 % / PO2 pré 40 mmHg, SO2 post 100 % / PO2 post 400 mmHg. CpréO2 = 95,0 mL/L ; CpostO2 = 146,0 mL/L ; V'O2 = 4 × 51 = 204 mL/min, repère affiché (VO2 adulte 3–5 mL/kg/min).",
+  "calculateur": "vo2-oxygenateur",
+  "valeurs": { "debit": 4, "hb": 10, "spre": 70, "ppre": 40, "spost": 100, "ppost": 400 },
+  "attendu": { "valeur": 204, "plage_id": "vo2-repere" }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "socle-1c-limite",
+  "categorie": "limite",
+  "module": "socle",
+  "description_fr": "Cas simulé : saisies aux bornes hautes de validité (SO2 post 100 %, PO2 post 800 mmHg, Hb 25 g/dL) avec débit 1 L/min, SO2 pré 60 %, PO2 pré 35 mmHg. Bornes incluses : calcul accepté. CpostO2 = 335 + 24 = 359 ; CpréO2 = 201 + 1,05 = 202,05 ; V'O2 = 156,95 → 157 mL/min.",
+  "calculateur": "vo2-oxygenateur",
+  "valeurs": { "debit": 1, "hb": 25, "spre": 60, "ppre": 35, "spost": 100, "ppost": 800 },
+  "attendu": { "valeur": 157, "plage_id": "vo2-repere" }
+}

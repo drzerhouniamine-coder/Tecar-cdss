@@ -1,7 +1,7 @@
 {
   "schema": "../schemas/calculateur.schema.json",
   "module": "socle",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "calculateurs": [
     {
       "id": "score-4t",
@@ -210,6 +210,96 @@
       "grade": "non_grade",
       "type": "pratique_courante",
       "interpretation": [],
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "vo2-oxygenateur",
+      "titre_fr": "V'O2 de l'oxygénateur (transfert d'O2)",
+      "titre_en": "Oxygenator V'O2 (O2 transfer)",
+      "formule": "debit * ((13.4 * hb * spost / 100 + 0.03 * ppost) - (13.4 * hb * spre / 100 + 0.03 * ppre))",
+      "formule_affichee_fr": "V'O2 (mL/min) = Débit sang (L/min) × (CpostO2 − CpréO2) ; CxO2 (mL/L) = 13,4 × Hb (g/dL) × SxO2 + 0,03 × PxO2 (mmHg), SxO2 en fraction (saisie en % ÷ 100)",
+      "entrees": [
+        {
+          "id": "debit",
+          "libelle_fr": "Débit sanguin du circuit",
+          "unite": "L/min",
+          "min": 0,
+          "max": 10
+        },
+        {
+          "id": "hb",
+          "libelle_fr": "Hémoglobine",
+          "unite": "g/dL",
+          "min": 3,
+          "max": 25
+        },
+        {
+          "id": "spre",
+          "libelle_fr": "SO2 pré-oxygénateur",
+          "unite": "%",
+          "min": 10,
+          "max": 100
+        },
+        {
+          "id": "ppre",
+          "libelle_fr": "PO2 pré-oxygénateur",
+          "unite": "mmHg",
+          "min": 0,
+          "max": 800
+        },
+        {
+          "id": "spost",
+          "libelle_fr": "SO2 post-oxygénateur",
+          "unite": "%",
+          "min": 10,
+          "max": 100
+        },
+        {
+          "id": "ppost",
+          "libelle_fr": "PO2 post-oxygénateur",
+          "unite": "mmHg",
+          "min": 0,
+          "max": 800
+        }
+      ],
+      "sortie": {
+        "libelle_fr": "V'O2 transférée par l'oxygénateur",
+        "unite": "mL/min",
+        "decimales": 0
+      },
+      "sources": [
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "type": "avis_experts",
+      "interpretation": [
+        {
+          "id": "vo2-repere",
+          "min": 0,
+          "max": null,
+          "type": "avis_experts",
+          "texte_fr": "Repère : VO2 adulte 3–5 mL/kg/min.",
+          "sources": [
+            {
+              "ref_id": "ELSO-CIRCUITS-2022",
+              "section": "section non précisée dans le tableau validé",
+              "niveau_natif": "Consensus ELSO, non gradé"
+            }
+          ],
+          "grade": "non_grade",
+          "statut": "VALIDÉ",
+          "valide_par": "Pr Zerhouni Amine",
+          "date_validation": "2026-12-15",
+          "date_revision": "2026-12-15"
+        }
+      ],
       "statut": "VALIDÉ",
       "valide_par": "Pr Zerhouni Amine",
       "date_validation": "2026-12-15",

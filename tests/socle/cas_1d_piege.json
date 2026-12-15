@@ -1,0 +1,8 @@
+{
+  "id": "socle-1d-piege",
+  "categorie": "piege",
+  "module": "socle",
+  "description_fr": "Cas simulé : préparation de la décanulation d'une ECMO VA à partir de la check-list VV. Attendu : fiche 1d-06 affichée avec la mention explicite « applicabilité VA à vérifier », pour éviter une transposition non sourcée.",
+  "reponses": ["1d", "preparation"],
+  "attendu": { "noeud": "r-1d-06", "element_id": "1d-06", "affichable": true }
+}

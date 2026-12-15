@@ -1,0 +1,8 @@
+{
+  "id": "socle-1c-arbre-aspiration",
+  "categorie": "typique",
+  "module": "socle",
+  "description_fr": "Cas complémentaire (arbre) : hémolyse sous ECMO, question sur la pression d'aspiration → fiche 1c-06-aspiration, typée « pratique courante » et non « avis d'experts ».",
+  "reponses": ["1c", "hemolyse", "aspiration"],
+  "attendu": { "noeud": "r-1c-06-aspiration", "element_id": "1c-06-aspiration", "affichable": true }
+}

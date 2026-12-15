@@ -1,6 +1,6 @@
 {
   "schema": "schemas/reference.schema.json",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "references": [
     {
       "ref_id": "ELSO-ANTICOAG-2021",
@@ -136,6 +136,81 @@
       "date_publication": "2022-10-11",
       "date_verification": "2026-12-15",
       "vancouver": "Martucci G, Schmidt M, Agerstrand C, Tabatabai A, Tuzzolino F, Giani M, et al. Transfusion practice in patients receiving VV ECMO (PROTECMO): a prospective, multicentre, observational study. Lancet Respir Med. 2023;11(3):245-55."
+    },
+    {
+      "ref_id": "ELSO-CIRCUITS-2022",
+      "societe": "Extracorporeal Life Support Organization",
+      "sigle": "ELSO",
+      "titre": "ELSO Guidelines for Adult and Pediatric Extracorporeal Membrane Oxygenation Circuits",
+      "annee": 2022,
+      "version": "2022 (correction ASAIO J 2022;68(7):e131)",
+      "revue": "ASAIO J",
+      "doi": "10.1097/MAT.0000000000001630",
+      "pmid": "35089258",
+      "url": "https://doi.org/10.1097/MAT.0000000000001630",
+      "date_publication": "2022-02-01",
+      "date_verification": "2026-12-15",
+      "vancouver": "Gajkowski EF, Herrera G, Hatton L, Velia Antonini M, Vercaemst L, Cooley E. ELSO Guidelines for Adult and Pediatric Extracorporeal Membrane Oxygenation Circuits. ASAIO J. 2022;68(2):133-52."
+    },
+    {
+      "ref_id": "ELSO-VA-2021",
+      "societe": "Extracorporeal Life Support Organization",
+      "sigle": "ELSO",
+      "titre": "ELSO Interim Guidelines for Venoarterial Extracorporeal Membrane Oxygenation in Adult Cardiac Patients",
+      "annee": 2021,
+      "version": "Interim 2021 (correction ASAIO J 2022;68(7):e133)",
+      "revue": "ASAIO J",
+      "doi": "10.1097/MAT.0000000000001510",
+      "pmid": "34339398",
+      "url": "https://doi.org/10.1097/MAT.0000000000001510",
+      "date_publication": "2021-08-01",
+      "date_verification": "2026-12-15",
+      "vancouver": "Lorusso R, Shekar K, MacLaren G, Schmidt M, Pellegrino V, Meyns B, et al. ELSO Interim Guidelines for Venoarterial Extracorporeal Membrane Oxygenation in Adult Cardiac Patients. ASAIO J. 2021;67(8):827-44."
+    },
+    {
+      "ref_id": "ELSO-NEURO-2024",
+      "societe": "Extracorporeal Life Support Organization",
+      "sigle": "ELSO",
+      "titre": "Neurological Monitoring and Management for Adult Extracorporeal Membrane Oxygenation Patients: Extracorporeal Life Support Organization Consensus Guidelines",
+      "annee": 2024,
+      "version": "2024 (Delphi modifié)",
+      "revue": "ASAIO J",
+      "doi": "10.1097/MAT.0000000000002312",
+      "pmid": "39620302",
+      "url": "https://doi.org/10.1097/MAT.0000000000002312",
+      "date_publication": "2024-11-26",
+      "date_verification": "2026-12-15",
+      "vancouver": "Cho SM, Hwang J, Chiarini G, Amer M, Antonini MV, Barrett N, et al. Neurological Monitoring and Management for Adult Extracorporeal Membrane Oxygenation Patients: Extracorporeal Life Support Organization Consensus Guidelines. ASAIO J. 2024;70(12):e169-81."
+    },
+    {
+      "ref_id": "SAVECMO-2026",
+      "societe": "EuroELSO, consensus Delphi SAVECMO",
+      "sigle": "SAVECMO",
+      "titre": "A consensus of international experts on definition, sampling, treatment, and prevention of peripheral extracorporeal membrane oxygenation cannula-site infection obtained by the Delphi method: the SAVECMO study",
+      "annee": 2026,
+      "version": "Consensus Delphi 2026",
+      "revue": "Intensive Care Med",
+      "doi": "10.1007/s00134-025-08269-2",
+      "pmid": "41504890",
+      "url": "https://doi.org/10.1007/s00134-025-08269-2",
+      "date_publication": "2026-01-08",
+      "date_verification": "2026-12-15",
+      "vancouver": "Masi P, Abrams D, Hssain AA, Balik M, Barrett NA, Broman LM, et al. A consensus of international experts on definition, sampling, treatment, and prevention of peripheral extracorporeal membrane oxygenation cannula-site infection obtained by the Delphi method: the SAVECMO study. Intensive Care Med. 2026;52(2):263-77."
+    },
+    {
+      "ref_id": "ELSO-VV-2021",
+      "societe": "Extracorporeal Life Support Organization",
+      "sigle": "ELSO",
+      "titre": "Management of Adult Patients Supported with Venovenous Extracorporeal Membrane Oxygenation (VV ECMO): Guideline from the Extracorporeal Life Support Organization (ELSO)",
+      "annee": 2021,
+      "version": "2021",
+      "revue": "ASAIO J",
+      "doi": "10.1097/MAT.0000000000001432",
+      "pmid": "33965970",
+      "url": "https://doi.org/10.1097/MAT.0000000000001432",
+      "date_publication": "2021-06-01",
+      "date_verification": "2026-12-15",
+      "vancouver": "Tonna JE, Abrams D, Brodie D, Greenwood JC, Rubio Mateo-Sidron JA, Usman A, et al. Management of Adult Patients Supported with Venovenous Extracorporeal Membrane Oxygenation (VV ECMO): Guideline from the Extracorporeal Life Support Organization (ELSO). ASAIO J. 2021;67(6):601-10."
     }
   ]
 }

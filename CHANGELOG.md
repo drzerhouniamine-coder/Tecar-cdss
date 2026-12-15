@@ -2,6 +2,27 @@
 
 Format : version · date · changements · validateur. Une version par module validé.
 
+## v0.3.0 — 2026-12-15 — Module 1 : sous-modules 1c (complications) et 1d (sevrage), corrections 1b
+
+**Validateur :** Pr Zerhouni Amine (« Validé » 1c, « Oui » 1d et corrections 1b, 15/12/2026)
+
+- **1c Complications** : 18 éléments VALIDÉS (1c-01 à 1c-17 ; 1c-06 scindé en 1c-06 « avis d'experts »
+  et 1c-06-aspiration « pratique courante », seuil −100 mmHg). Thrombose du circuit, hémolyse,
+  hémorragie (renvoi 1a/1b), neurologique, ischémie de membre, infection (SAVECMO 2026, mention
+  « résumé seul »), urgences du circuit. Badge « non gradé » partout. Aucune procédure affichée
+  pour l'embolie gazeuse massive ni la décanulation accidentelle. Critère « CO2 < 10 mmHg » exclu.
+- **Calculateur V'O2 de l'oxygénateur** (ELSO Circuits 2022) : V'O2 = débit × (CpostO2 − CpréO2),
+  CxO2 = 13,4 × Hb × SxO2 + 0,03 × PxO2 ; SO2 saisie en % (plage 10–100 %, ce qui refuse une
+  saisie en fraction) ; repère VO2 adulte 3–5 mL/kg/min.
+- **1d Sevrage, cadre générique** : 7 éléments VALIDÉS (1d-01 à 1d-07) ; 1d-06 porte la mention
+  « Source VV (ELSO 2021, Tableau 7), applicabilité VA à vérifier ».
+- **Corrections 1b approuvées** : 1b-02 PROTECMO « surmortalité à J28 » → « surmortalité en
+  réanimation (modèle de Cox dépendant du temps) » ; 1b-11 niveau ESICM : certitude très faible
+  (plaquettes) et faible (plasma).
+- Références ajoutées (PubMed, 15/12/2026) : ELSO Circuits 2022, ELSO VA 2021, ELSO Neuro 2024,
+  SAVECMO 2026, ELSO VV 2021.
+- Cas tests : 17/17 cas du socle conformes (3 pour 1c, 3 pour 1d, 2 complémentaires).
+
 ## v0.2.0 — 2026-12-15 — Module 1, sous-module 1b : transfusion sous ECMO
 
 **Validateur :** Pr Zerhouni Amine (validation écrite « Validé » du tableau étape B, 15/12/2026)

@@ -1,0 +1,8 @@
+{
+  "id": "socle-1d-limite",
+  "categorie": "limite",
+  "module": "socle",
+  "description_fr": "Cas simulé : ECMO VA, épreuve à bas débit prolongée, débit patient proche du minimum fabricant → fiche 1d-03 (risque de thrombose ; VA : anticoagulation supplémentaire ou cibles plus hautes, ne pas rester sous les limites plus que nécessaire).",
+  "reponses": ["1d", "thrombose"],
+  "attendu": { "noeud": "r-1d-03", "element_id": "1d-03", "affichable": true }
+}

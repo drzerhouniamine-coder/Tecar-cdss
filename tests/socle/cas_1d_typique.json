@@ -1,0 +1,8 @@
+{
+  "id": "socle-1d-typique",
+  "categorie": "typique",
+  "module": "socle",
+  "description_fr": "Cas simulé : ECMO VV, SDRA en amélioration, épreuve de sevrage envisagée → 1d Sevrage › Logique de l'épreuve → fiche 1d-04 (VV : coupure du balayage sans clampage ; critères détaillés renvoyés au module 2).",
+  "reponses": ["1d", "epreuve"],
+  "attendu": { "noeud": "r-1d-04", "element_id": "1d-04", "affichable": true }
+}

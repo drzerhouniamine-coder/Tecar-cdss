@@ -1,0 +1,9 @@
+{
+  "id": "socle-1c-piege",
+  "categorie": "piege",
+  "module": "socle",
+  "description_fr": "Cas simulé : saturations saisies en fraction (0,98 et 0,70) au lieu de pourcentages. Sans contrôle, CxO2 serait divisé par 100 et le V'O2 faussement effondré, évoquant à tort une défaillance d'oxygénateur. Attendu : calcul refusé (SO2 hors plage 10–100 %).",
+  "calculateur": "vo2-oxygenateur",
+  "valeurs": { "debit": 4, "hb": 10, "spre": 0.70, "ppre": 40, "spost": 0.98, "ppost": 400 },
+  "attendu": { "erreurs": ["spre:hors_plage", "spost:hors_plage"] }
+}

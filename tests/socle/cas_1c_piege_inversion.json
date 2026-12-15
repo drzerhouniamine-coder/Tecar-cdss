@@ -1,0 +1,9 @@
+{
+  "id": "socle-1c-piege-inversion",
+  "categorie": "piege",
+  "module": "socle",
+  "description_fr": "Cas complémentaire : prélèvements pré et post inversés (pré 100 % / 400 mmHg, post 70 % / 40 mmHg). Résultat négatif (−204 mL/min) : aucune interprétation affichée, le repère n'est pas proposé.",
+  "calculateur": "vo2-oxygenateur",
+  "valeurs": { "debit": 4, "hb": 10, "spre": 100, "ppre": 400, "spost": 70, "ppost": 40 },
+  "attendu": { "valeur": -204, "plage_id": null }
+}

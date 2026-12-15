@@ -1,10 +1,10 @@
 {
   "schema": "../schemas/module.schema.json",
   "module": "socle",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "titre_fr": "Socle commun",
   "titre_en": "Common core",
-  "description_fr": "Sous-modules validés le 15/12/2026 par Pr Zerhouni Amine : 1a Anticoagulation sous ECMO (ELSO 2021, ISTH 2023, ASH 2018, Lo 2006 ; essai RATE 2026 en donnée récente ; aucune dose d'ITD ni bolus d'HNF) et 1b Transfusion (ESICM 2020 et 2021, ELSO 2021 et 2024 ; volumes et doses de produits non affichés). Adulte. Sous-modules 1c à 1e en préparation.",
+  "description_fr": "Sous-modules validés le 15/12/2026 par Pr Zerhouni Amine : 1a Anticoagulation sous ECMO (ELSO 2021, ISTH 2023, ASH 2018, Lo 2006 ; essai RATE 2026 en donnée récente ; aucune dose d'ITD ni bolus d'HNF) ; 1b Transfusion (ESICM 2020 et 2021, ELSO 2021 et 2024 ; volumes et doses de produits non affichés) ; 1c Complications (ELSO Circuits 2022, VA 2021, Neuro 2024, SAVECMO 2026 ; consensus non gradés) ; 1d Sevrage, cadre générique (ELSO Circuits 2022, VV 2021, VA 2021). Adulte. Sous-module 1e en préparation.",
   "libelle_demarrer_fr": "▶ Parcourir le socle commun",
   "libelle_demarrer_en": "▶ Browse the common core",
   "racine": "q-socle",
@@ -14,7 +14,7 @@
       "type": "question",
       "titre_fr": "Socle commun",
       "question_fr": "Socle commun : quel sous-module ?",
-      "aide_fr": "Sous-modules validés. Complications (1c), sevrage (1d) et transport (1e) en préparation.",
+      "aide_fr": "Sous-modules validés. Transport et mobilisation (1e) en préparation.",
       "options": [
         {
           "id": "1a",
@@ -25,6 +25,16 @@
           "id": "1b",
           "libelle_fr": "1b Transfusion",
           "suivant": "q-1b"
+        },
+        {
+          "id": "1c",
+          "libelle_fr": "1c Complications",
+          "suivant": "q-1c"
+        },
+        {
+          "id": "1d",
+          "libelle_fr": "1d Sevrage (cadre générique)",
+          "suivant": "q-1d"
         }
       ]
     },
@@ -562,6 +572,351 @@
       "type": "resultat",
       "titre_fr": "1b-16 · Acide tranexamique en traumatologie",
       "element_id": "1b-16"
+    },
+    {
+      "id": "q-1c",
+      "type": "question",
+      "titre_fr": "1c Complications",
+      "question_fr": "Complications sous ECMO : quel problème ?",
+      "aide_fr": "Navigation par thème (1c-01 à 1c-17). Aucune procédure n'est affichée pour l'embolie gazeuse massive ni pour la décanulation accidentelle : aucune source lue ne la détaille. Calculateur « V'O2 de l'oxygénateur » dans le sommaire du module.",
+      "options": [
+        {
+          "id": "thrombose",
+          "libelle_fr": "Thrombose du circuit et de l'oxygénateur",
+          "suivant": "q-1c-thrombose"
+        },
+        {
+          "id": "hemolyse",
+          "libelle_fr": "Hémolyse",
+          "suivant": "q-1c-hemolyse"
+        },
+        {
+          "id": "hemorragie",
+          "libelle_fr": "Hémorragie",
+          "suivant": "r-1c-07"
+        },
+        {
+          "id": "neuro",
+          "libelle_fr": "Complications neurologiques",
+          "suivant": "q-1c-neuro"
+        },
+        {
+          "id": "ischemie",
+          "libelle_fr": "Ischémie de membre (VA fémorale)",
+          "suivant": "q-1c-ischemie"
+        },
+        {
+          "id": "infection",
+          "libelle_fr": "Infection du site de canule",
+          "suivant": "r-1c-16"
+        },
+        {
+          "id": "urgences",
+          "libelle_fr": "Urgences du circuit",
+          "suivant": "r-1c-17"
+        }
+      ]
+    },
+    {
+      "id": "q-1c-thrombose",
+      "type": "question",
+      "titre_fr": "Thrombose",
+      "question_fr": "Thrombose du circuit et de l'oxygénateur : quelle question ?",
+      "options": [
+        {
+          "id": "definition",
+          "libelle_fr": "Définition",
+          "suivant": "r-1c-01"
+        },
+        {
+          "id": "marqueurs",
+          "libelle_fr": "Marqueurs indirects",
+          "suivant": "r-1c-02"
+        },
+        {
+          "id": "performance",
+          "libelle_fr": "Performance de l'oxygénateur",
+          "suivant": "r-1c-03"
+        },
+        {
+          "id": "caillots",
+          "libelle_fr": "Caillots visibles : quand changer ?",
+          "suivant": "r-1c-04"
+        }
+      ]
+    },
+    {
+      "id": "q-1c-hemolyse",
+      "type": "question",
+      "titre_fr": "Hémolyse",
+      "question_fr": "Hémolyse : quelle question ?",
+      "options": [
+        {
+          "id": "definition",
+          "libelle_fr": "Définition",
+          "suivant": "r-1c-05"
+        },
+        {
+          "id": "tete-pompe",
+          "libelle_fr": "Caillot dans la tête de pompe",
+          "suivant": "r-1c-06"
+        },
+        {
+          "id": "aspiration",
+          "libelle_fr": "Pression d'aspiration",
+          "suivant": "r-1c-06-aspiration"
+        }
+      ]
+    },
+    {
+      "id": "q-1c-neuro",
+      "type": "question",
+      "titre_fr": "Neurologique",
+      "question_fr": "Complications neurologiques : quelle question ?",
+      "options": [
+        {
+          "id": "monitorage",
+          "libelle_fr": "Neuromonitorage du patient à haut risque",
+          "suivant": "r-1c-08"
+        },
+        {
+          "id": "coma",
+          "libelle_fr": "Patient comateux",
+          "suivant": "r-1c-09"
+        },
+        {
+          "id": "gaz",
+          "libelle_fr": "Objectifs de PaO2 et PaCO2",
+          "suivant": "r-1c-10"
+        },
+        {
+          "id": "temperature",
+          "libelle_fr": "Température et PAM",
+          "suivant": "r-1c-11"
+        },
+        {
+          "id": "suspicion",
+          "libelle_fr": "Suspicion d'événement neurologique",
+          "suivant": "r-1c-12"
+        },
+        {
+          "id": "hic",
+          "libelle_fr": "Hémorragie intracrânienne",
+          "suivant": "r-1c-13"
+        }
+      ]
+    },
+    {
+      "id": "q-1c-ischemie",
+      "type": "question",
+      "titre_fr": "Ischémie de membre",
+      "question_fr": "Ischémie de membre : quelle question ?",
+      "options": [
+        {
+          "id": "prevention",
+          "libelle_fr": "Prévention (canulation, reperfusion distale)",
+          "suivant": "r-1c-14"
+        },
+        {
+          "id": "traitement",
+          "libelle_fr": "Ischémie avérée et décanulation",
+          "suivant": "r-1c-15"
+        }
+      ]
+    },
+    {
+      "id": "r-1c-01",
+      "type": "resultat",
+      "titre_fr": "1c-01 · Thrombose : définition",
+      "element_id": "1c-01"
+    },
+    {
+      "id": "r-1c-02",
+      "type": "resultat",
+      "titre_fr": "1c-02 · Marqueurs indirects",
+      "element_id": "1c-02"
+    },
+    {
+      "id": "r-1c-03",
+      "type": "resultat",
+      "titre_fr": "1c-03 · Performance de l'oxygénateur",
+      "element_id": "1c-03"
+    },
+    {
+      "id": "r-1c-04",
+      "type": "resultat",
+      "titre_fr": "1c-04 · Caillots visibles",
+      "element_id": "1c-04"
+    },
+    {
+      "id": "r-1c-05",
+      "type": "resultat",
+      "titre_fr": "1c-05 · Hémolyse : définition",
+      "element_id": "1c-05"
+    },
+    {
+      "id": "r-1c-06",
+      "type": "resultat",
+      "titre_fr": "1c-06 · Caillot dans la tête de pompe",
+      "element_id": "1c-06"
+    },
+    {
+      "id": "r-1c-06-aspiration",
+      "type": "resultat",
+      "titre_fr": "1c-06-aspiration · Pression d'aspiration",
+      "element_id": "1c-06-aspiration"
+    },
+    {
+      "id": "r-1c-07",
+      "type": "resultat",
+      "titre_fr": "1c-07 · Hémorragie",
+      "element_id": "1c-07"
+    },
+    {
+      "id": "r-1c-08",
+      "type": "resultat",
+      "titre_fr": "1c-08 · Neuromonitorage",
+      "element_id": "1c-08"
+    },
+    {
+      "id": "r-1c-09",
+      "type": "resultat",
+      "titre_fr": "1c-09 · Patient comateux",
+      "element_id": "1c-09"
+    },
+    {
+      "id": "r-1c-10",
+      "type": "resultat",
+      "titre_fr": "1c-10 · Objectifs de PaO2 et PaCO2",
+      "element_id": "1c-10"
+    },
+    {
+      "id": "r-1c-11",
+      "type": "resultat",
+      "titre_fr": "1c-11 · Température et PAM",
+      "element_id": "1c-11"
+    },
+    {
+      "id": "r-1c-12",
+      "type": "resultat",
+      "titre_fr": "1c-12 · Suspicion d'événement neurologique",
+      "element_id": "1c-12"
+    },
+    {
+      "id": "r-1c-13",
+      "type": "resultat",
+      "titre_fr": "1c-13 · Hémorragie intracrânienne",
+      "element_id": "1c-13"
+    },
+    {
+      "id": "r-1c-14",
+      "type": "resultat",
+      "titre_fr": "1c-14 · Ischémie de membre : prévention",
+      "element_id": "1c-14"
+    },
+    {
+      "id": "r-1c-15",
+      "type": "resultat",
+      "titre_fr": "1c-15 · Ischémie avérée et décanulation",
+      "element_id": "1c-15"
+    },
+    {
+      "id": "r-1c-16",
+      "type": "resultat",
+      "titre_fr": "1c-16 · Infection du site de canule",
+      "element_id": "1c-16"
+    },
+    {
+      "id": "r-1c-17",
+      "type": "resultat",
+      "titre_fr": "1c-17 · Urgences du circuit",
+      "element_id": "1c-17"
+    },
+    {
+      "id": "q-1d",
+      "type": "question",
+      "titre_fr": "1d Sevrage",
+      "question_fr": "Sevrage (cadre générique) : quelle étape ?",
+      "aide_fr": "Cadre commun seulement (1d-01 à 1d-07). Les critères et épreuves propres à chaque technique relèvent des modules 2 (VV) et 3 (VA).",
+      "options": [
+        {
+          "id": "principe",
+          "libelle_fr": "Principe du sevrage",
+          "suivant": "r-1d-01"
+        },
+        {
+          "id": "debit-minimal",
+          "libelle_fr": "Débit minimal de l'oxygénateur",
+          "suivant": "r-1d-02"
+        },
+        {
+          "id": "thrombose",
+          "libelle_fr": "Risque de thrombose à bas débit",
+          "suivant": "r-1d-03"
+        },
+        {
+          "id": "epreuve",
+          "libelle_fr": "Logique de l'épreuve : VV ou VA",
+          "suivant": "r-1d-04"
+        },
+        {
+          "id": "apres-epreuve",
+          "libelle_fr": "Après une épreuve réussie",
+          "suivant": "r-1d-05"
+        },
+        {
+          "id": "preparation",
+          "libelle_fr": "Préparation à la décanulation",
+          "suivant": "r-1d-06"
+        },
+        {
+          "id": "apres-decanulation",
+          "libelle_fr": "Après la décanulation",
+          "suivant": "r-1d-07"
+        }
+      ]
+    },
+    {
+      "id": "r-1d-01",
+      "type": "resultat",
+      "titre_fr": "1d-01 · Principe du sevrage",
+      "element_id": "1d-01"
+    },
+    {
+      "id": "r-1d-02",
+      "type": "resultat",
+      "titre_fr": "1d-02 · Débit minimal de l'oxygénateur",
+      "element_id": "1d-02"
+    },
+    {
+      "id": "r-1d-03",
+      "type": "resultat",
+      "titre_fr": "1d-03 · Thrombose à bas débit",
+      "element_id": "1d-03"
+    },
+    {
+      "id": "r-1d-04",
+      "type": "resultat",
+      "titre_fr": "1d-04 · Logique de l'épreuve",
+      "element_id": "1d-04"
+    },
+    {
+      "id": "r-1d-05",
+      "type": "resultat",
+      "titre_fr": "1d-05 · Décanulation après épreuve réussie",
+      "element_id": "1d-05"
+    },
+    {
+      "id": "r-1d-06",
+      "type": "resultat",
+      "titre_fr": "1d-06 · Préparation à la décanulation",
+      "element_id": "1d-06"
+    },
+    {
+      "id": "r-1d-07",
+      "type": "resultat",
+      "titre_fr": "1d-07 · Après la décanulation",
+      "element_id": "1d-07"
     }
   ],
   "elements": [
@@ -1134,7 +1489,7 @@
           },
           {
             "ref_id": "PROTECMO-2023",
-            "position_fr": "ECMO VV : Hb < 70 g/L (7 g/dL) associée à une surmortalité à J28, et transfusion associée à une moindre mortalité dans ce sous-groupe.",
+            "position_fr": "ECMO VV : Hb < 70 g/L (7 g/dL) associée à une surmortalité en réanimation (modèle de Cox dépendant du temps), et transfusion associée à une moindre mortalité dans ce sous-groupe.",
             "niveau_natif": "Étude observationnelle"
           }
         ]
@@ -1358,7 +1713,7 @@
         {
           "ref_id": "ESICM-TRANSF-2021",
           "section": "Partie 2, §2 (plaquettes) et §4 (plasma)",
-          "niveau_natif": "ESICM : « no recommendation », certitude très faible"
+          "niveau_natif": "ESICM : « no recommendation », certitude très faible (plaquettes) et faible (plasma)"
         }
       ],
       "grade": "non_grade",
@@ -1452,6 +1807,471 @@
         }
       ],
       "grade": "eleve",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-01",
+      "type": "avis_experts",
+      "texte_fr": "Thrombose de circuit cliniquement pertinente = nécessitant une intervention sur le circuit ou associée à une hémolyse sévère.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-02",
+      "type": "avis_experts",
+      "texte_fr": "Marqueurs indirects : D-dimères, ΔP transmembranaire, plaquettes. D-dimères = prédicteur précoce de défaillance d'oxygénateur (petites séries rétrospectives), non spécifiques. Preuve faible.",
+      "sources": [
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "« Blood Tests »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-03",
+      "type": "avis_experts",
+      "texte_fr": "Performance : PO2 post-oxygénateur attendue > 300 mmHg à FDO2 100 % ; 1 gaz post-oxygénateur par jour. Envisager le changement si dégradation avec support insuffisant. Condensation : augmentation brève du balayage, dans la limite fabricant.",
+      "sources": [
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "« Gas Transfer Performance »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-04",
+      "type": "avis_experts",
+      "texte_fr": "Caillots visibles : changer le composant s'ils s'accompagnent de baisse de débit à rpm constant, coagulopathie de consommation, hémolyse ou support insuffisant. Conduite : anticoagulation adéquate, TCA/ACT, D-dimères, ΔP, transfert gazeux, remplacement en temps utile.",
+      "sources": [
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "Tableau 10",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-05",
+      "type": "avis_experts",
+      "texte_fr": "Définition registre : Hb libre plasmatique > 50 mg/dL (0,5 g/L). Associée à l'atteinte rénale et à la mortalité.",
+      "sources": [
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "Tableau 11",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-ANTICOAG-2021",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-06",
+      "type": "avis_experts",
+      "texte_fr": "Caillot dans la tête de pompe (< 4 %) → hémolyse massive.",
+      "sources": [
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-06-aspiration",
+      "type": "pratique_courante",
+      "texte_fr": "Pratique courante : pression d'aspiration pas au-delà de −100 mmHg.",
+      "sources": [
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "section non précisée dans le tableau validé ; mentionné comme pratique courante",
+          "niveau_natif": "Pratique courante, non gradée"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-07",
+      "type": "avis_experts",
+      "texte_fr": "Hémorragie : voir 1a-06 et le sous-module 1b. Conduite VA : réduire ou arrêter l'héparine ; TCA/ACT, plaquettes, fibrinogène ; NIRS cérébrale ; éviter les gestes invasifs inutiles.",
+      "sources": [
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "Tableau 10",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-08",
+      "type": "avis_experts",
+      "texte_fr": "Neuromonitorage standardisé chez les patients à haut risque ; oxymétrie cérébrale continue, surtout en VA périphérique.",
+      "sources": [
+        {
+          "ref_id": "ELSO-NEURO-2024",
+          "section": "1.1–1.2",
+          "niveau_natif": "Delphi modifié ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-09",
+      "type": "avis_experts",
+      "texte_fr": "Patient comateux : EEG/PES intermittents, EEG continu si disponible ; pupilles et pupillométrie ; imagerie précoce.",
+      "sources": [
+        {
+          "ref_id": "ELSO-NEURO-2024",
+          "section": "1.3–1.5",
+          "niveau_natif": "Delphi modifié ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-10",
+      "type": "avis_experts",
+      "texte_fr": "GDS répétés les 24 premières heures ; éviter PaO2 < 70 et > 300 mmHg (surtout VA) ; si PaCO2 > 45 mmHg, éviter une correction rapide les 24 premières heures.",
+      "sources": [
+        {
+          "ref_id": "ELSO-NEURO-2024",
+          "section": "2.1–2.4",
+          "niveau_natif": "Delphi modifié ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-11",
+      "type": "avis_experts",
+      "texte_fr": "Température centrale, prévention de la fièvre (> 37,7 °C). Hypothermie 33–36 °C 24–48 h « raisonnable / peut être envisagée » en VA/ECPR ; pas d'hypothermie en VV. PAM > 70 mmHg « à envisager », individualisée.",
+      "sources": [
+        {
+          "ref_id": "ELSO-NEURO-2024",
+          "section": "2.5–2.8",
+          "niveau_natif": "Delphi modifié ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-12",
+      "type": "avis_experts",
+      "texte_fr": "Suspicion d'événement neurologique : avis neurologique, scanner sans injection. Pas de rtPA. Thrombectomie si occlusion d'un gros tronc.",
+      "sources": [
+        {
+          "ref_id": "ELSO-NEURO-2024",
+          "section": "3.1–3.4",
+          "niveau_natif": "Delphi modifié ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-13",
+      "type": "avis_experts",
+      "texte_fr": "Hémorragie intracrânienne : VV → arrêt prolongé (> 2 j) de l'anticoagulation ; VA → possible sans anticoagulation au prix d'un risque thromboembolique accru, à mettre en balance. Arrêt précoce, reprise prudente guidée par imagerie répétée. Pas de recommandation sur la réversion.",
+      "sources": [
+        {
+          "ref_id": "ELSO-NEURO-2024",
+          "section": "3.5–3.11",
+          "niveau_natif": "Delphi modifié ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-14",
+      "type": "avis_experts",
+      "texte_fr": "Canulation échoguidée recommandée. Reperfusion distale « en principe recommandée », canule 6–8 Fr dès l'implantation ; ischémie 25,4 % → 9,7 %. Canules 15–17 Fr : décision guidée par NIRS (> 50 %, idéalement 60 % ; écart < 20 % entre membres). Débit distal cible ≥ 100 mL/min. Doppler poplité.",
+      "sources": [
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-15",
+      "type": "avis_experts",
+      "texte_fr": "Ischémie avérée : traitement agressif (embolectomie, réparation, revascularisation, fasciotomie). Décanulation chirurgicale des grosses canules. Échographie vasculaire après décanulation (TVP).",
+      "sources": [
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "Tableau 9",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-16",
+      "type": "avis_experts",
+      "texte_fr": "Infection de site de canule = pathogène au prélèvement local + écoulement purulent ou signes inflammatoires locaux. Pansements imprégnés de chlorhexidine ou polyuréthane semi-perméable, laissés 7 jours sauf souillure ou saignement. Pas d'antibioprophylaxie systématique, même en canulation chirurgicale. Consensus Delphi ≥ 70 %. Source : résumé seul.",
+      "sources": [
+        {
+          "ref_id": "SAVECMO-2026",
+          "section": "Résumé seul (texte intégral non lu)",
+          "niveau_natif": "Consensus Delphi (≥ 70 %), non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1c-17",
+      "type": "avis_experts",
+      "texte_fr": "Secours toujours disponible (manivelle, moteur ou console de secours) ; console sur prise secourue ; batteries. Détecteur de bulles de préférence post-oxygénateur ; risque d'entrée d'air côté pression négative.",
+      "sources": [
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1d-01",
+      "type": "avis_experts",
+      "texte_fr": "Sevrage = réduction progressive de l'assistance pour tester l'aptitude du patient à s'en passer ; peut durer de quelques heures à plusieurs jours ; GDS à chaque modification significative.",
+      "sources": [
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "« Weaning from ECMO »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-VV-2021",
+          "section": "« Weaning off VV ECMO »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1d-02",
+      "type": "avis_experts",
+      "texte_fr": "Respecter le débit minimal dans l'oxygénateur fixé par le fabricant ; pour l'atteindre avec un bas débit patient : ouverture du pont ou shunt sur le circuit.",
+      "sources": [
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "« Weaning from ECMO »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1d-03",
+      "type": "avis_experts",
+      "texte_fr": "Risque de thrombose à bas débit : VV → maintenir > 1 L/min par canule et purger la condensation ; VA → envisager une anticoagulation supplémentaire ou des cibles plus hautes pendant l'épreuve à bas débit, ne pas rester sous les limites de débit plus longtemps que nécessaire.",
+      "sources": [
+        {
+          "ref_id": "ELSO-VV-2021",
+          "section": "« Weaning off VV ECMO »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "« Weaning from ECMO »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1d-04",
+      "type": "avis_experts",
+      "texte_fr": "Deux logiques : VV = coupure du balayage (déconnexion de la ligne de gaz), sans clampage sanguin, plusieurs heures (ELSO VV : 2–3 h ou plus) ; VA = épreuve à bas débit selon protocole local, ou retrait contrôlé par la pompe (PCRTO). Critères détaillés : modules 2 (VV) et 3 (VA).",
+      "sources": [
+        {
+          "ref_id": "ELSO-CIRCUITS-2022",
+          "section": "« Weaning from ECMO »",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-VV-2021",
+          "section": "Tableau 7",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1d-05",
+      "type": "avis_experts",
+      "texte_fr": "Après épreuve réussie, décanuler rapidement pour éviter les complications liées à l'ECMO.",
+      "sources": [
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "section non précisée dans le tableau validé",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1d-06",
+      "type": "avis_experts",
+      "texte_fr": "Préparation à la décanulation (texte VV) : prévenir l'opérateur ; à jeun ; groupe et RAI ; sédation adaptée ; arrêt de l'héparine ≥ 1 h avant ; Trendelenburg si canule jugulaire ; suture et pansement légèrement compressif ; surveillance. Source VV (ELSO 2021, Tableau 7), applicabilité VA à vérifier.",
+      "sources": [
+        {
+          "ref_id": "ELSO-VV-2021",
+          "section": "Tableau 7, étape 4",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
+      "statut": "VALIDÉ",
+      "valide_par": "Pr Zerhouni Amine",
+      "date_validation": "2026-12-15",
+      "date_revision": "2026-12-15"
+    },
+    {
+      "id": "1d-07",
+      "type": "avis_experts",
+      "texte_fr": "Après décanulation : recherche de thrombose veineuse profonde (ELSO VV : à 24 h) ; échographie vasculaire (ELSO VA). Grosses canules artérielles : décanulation chirurgicale (voir 1c-15).",
+      "sources": [
+        {
+          "ref_id": "ELSO-VV-2021",
+          "section": "Tableau 7",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        },
+        {
+          "ref_id": "ELSO-VA-2021",
+          "section": "Tableau 9",
+          "niveau_natif": "Consensus ELSO, non gradé"
+        }
+      ],
+      "grade": "non_grade",
       "statut": "VALIDÉ",
       "valide_par": "Pr Zerhouni Amine",
       "date_validation": "2026-12-15",
